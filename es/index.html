@@ -237,6 +237,39 @@
       .cdate-day{font-size:1.5rem}
     }
 
+    /* ── WORK ── */
+    #work{background:transparent}
+    .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:0 auto}
+    .wcard{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--pn);border:1px solid var(--bp);border-radius:16px;overflow:hidden;cursor:pointer;color:var(--w);font-family:'SUSE',sans-serif;transition:transform .16s ease-out,border-color .3s,box-shadow .3s}
+    .wcard:active{transform:scale(.98)}
+    .wcard:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+    .wcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+    .wbody{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .wtag{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--r)}
+    .wtitle{font-size:1.25rem;font-weight:700;line-height:1.25}
+    .wsum{font-size:.95rem;font-weight:300;line-height:1.65;color:rgba(245,242,240,.75)}
+    .wmore{margin-top:auto;padding-top:10px;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--p)}
+    .wd{padding:0;border:1px solid var(--bp);border-radius:22px;background:var(--dw);color:var(--w);width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+    .wd::backdrop{background:rgba(6,4,6,.94)}
+    .wd-in{display:grid;grid-template-columns:minmax(0,320px) 1fr}
+    .wd-img{display:block;width:100%;height:auto;align-self:start;background:var(--dk);border-radius:22px 0 0 0}
+    .wd-text{padding:40px 36px 36px;text-align:left}
+    .wd-text h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.15;margin:6px 0 10px}
+    .wd-meta{font-size:.8rem;letter-spacing:.06em;color:rgba(245,242,240,.7);margin-bottom:22px}
+    .wd-text p{font-size:1rem;font-weight:300;line-height:1.85;color:rgba(245,242,240,.85);margin-bottom:16px;text-align:left}
+    .wd-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .wd-links a{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--p);text-decoration:none;border:1px solid var(--bp);border-radius:999px;padding:9px 18px;transition:background-color .3s,border-color .3s}
+    .wd-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(10,8,9,.7);border:1px solid var(--bp);border-radius:999px;color:var(--w);cursor:pointer;z-index:2}
+    .wd-x:focus-visible,.wd-links a:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+    @media(hover:hover){.wcard:hover{border-color:var(--p);box-shadow:0 20px 50px rgba(0,0,0,.5)}.wd-links a:hover{background:rgba(165,95,245,.1);border-color:var(--p)}}
+    @media(prefers-reduced-motion:no-preference){.wd[open]{animation:wdin .25s ease-out}@keyframes wdin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+    @media(max-width:768px){
+      .wgrid{grid-template-columns:1fr}
+      .wd-in{grid-template-columns:1fr}
+      .wd-img{max-height:50vh;object-fit:contain;border-radius:22px 22px 0 0}
+      .wd-text{padding:24px 22px 28px}
+    }
+
     /* ── REVEAL ── */
     .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
     .rv.in{opacity:1;transform:translateY(0)}
@@ -477,6 +510,7 @@
 <a data-i18n="nav-about" href="#about">Nosotros</a>
 <a data-i18n="nav-music" href="#music">Música</a>
 <a data-i18n="nav-concerts" href="#concerts">Conciertos</a>
+<a data-i18n="nav-work" href="#work">Trabajo</a>
 <a data-i18n="nav-rhythms" href="our-rhythms.html">Nuestros Ritmos</a>
 <a data-i18n="nav-contact" href="#contact">Contacto</a>
 </nav>
@@ -639,6 +673,62 @@
 </button>
 </div>
 </section>
+<section id="work">
+<div class="sw">
+<div class="sh rv"><div class="sr"></div><h2 class="st" data-i18n="nav-work">Trabajo</h2><div class="sr"></div></div>
+<div class="wgrid">
+<button class="wcard rv" data-wd="wd-contextos" type="button">
+<img alt="Contextos flyer" height="4752" loading="lazy" src="../assets/contextos.webp" width="3880"/>
+<span class="wbody">
+<span class="wtag" data-i18n="wk-contextos-tag">Danza teatro · 2025</span>
+<span class="wtitle">Contextos</span>
+<span class="wsum" data-i18n="wk-contextos-sum">Música en vivo para un intercambio de danza teatro entre Cartagena y Berlín.</span>
+<span class="wmore" data-i18n="wk-more">Leer más</span>
+</span>
+</button>
+<button class="wcard rv d1" data-wd="wd-tonada" type="button">
+<img alt="Noche de Tonada flyer" height="499" loading="lazy" src="../assets/noche-de-tonada-2026.webp" width="400"/>
+<span class="wbody">
+<span class="wtag" data-i18n="wk-tonada-tag">Concierto · 2026</span>
+<span class="wtitle">Noche de Tonada</span>
+<span class="wsum" data-i18n="wk-tonada-sum">Palo Santo trajo a Tonada a Berlín para una noche de bullerengue.</span>
+<span class="wmore" data-i18n="wk-more">Leer más</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+<dialog aria-labelledby="wd-contextos-h" class="wd" id="wd-contextos">
+<button class="wd-x" data-wd-close="" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div class="wd-in">
+<img alt="Contextos flyer" class="wd-img" height="4752" loading="lazy" src="../assets/contextos.webp" width="3880"/>
+<div class="wd-text">
+<p class="wtag" data-i18n="wk-contextos-tag">Danza teatro · 2025</p>
+<h3 id="wd-contextos-h">Contextos</h3>
+<p class="wd-meta" data-i18n="wk-contextos-meta">Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlín · 4–6 sep 2025</p>
+<p data-i18n="wk-contextos-p1">Contextos es un intercambio cultural y artístico entre Memorias Danza Teatro, una compañía de Cartagena, Colombia, y Schw3rpunkt Kollektiv, de Berlín. Bajo la dirección de los coreógrafos Alex May y Gabriel Galíndez Cruz, jóvenes bailarines de ambas ciudades aportan su propio contexto y su historia a una pregunta: ¿cómo moldean los lugares de donde venimos la forma en que habitamos el cuerpo? La obra toma su título de una idea compartida: "Yo soy porque nosotros somos".</p>
+<p data-i18n="wk-contextos-p2">La obra tiene sus raíces en los bailes cantados del Caribe afrocolombiano, que se encuentran en escena con el movimiento contemporáneo. Palo Santo la tocó en vivo: Diana Cepeda, Benjamin Sarmiento, Federico Hernandez y Marly Herazo, con música compuesta por Luis David Herrera Jiménez.</p>
+<p data-i18n="wk-contextos-p3">El proyecto fue seleccionado por el Fondo Internacional de Coproducción del Goethe-Institut (2024, ronda 14). Empezó con una fase de investigación a distancia, seguida de residencias en Cartagena y Berlín, y se presentó en el ACUD Theater el 4, 5 y 6 de septiembre de 2025 dentro del Plataforma Berlin Festival. Las funciones se agotaron.</p>
+<div class="wd-links">
+<a data-i18n="wk-link-acud" href="https://www.acud-theater.de/programm/5636-contextos.html" rel="noopener" target="_blank">Programa del ACUD Theater (alemán)</a>
+<a data-i18n="wk-link-goethe" href="https://www.goethe.de/de/kul/foe/int/ikf/024/con.html" rel="noopener" target="_blank">Página del proyecto en el Goethe-Institut (alemán)</a>
+<a data-i18n="wk-link-eu" href="https://www.eluniversal.com.co/farandula/2025/08/04/memorias-danza-teatro-llevara-la-danza-cartagenera-a-alemania/" rel="noopener" target="_blank">Artículo de El Universal (español)</a>
+</div>
+</div>
+</div>
+</dialog>
+<dialog aria-labelledby="wd-tonada-h" class="wd" id="wd-tonada">
+<button class="wd-x" data-wd-close="" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div class="wd-in">
+<img alt="Noche de Tonada flyer" class="wd-img" height="499" loading="lazy" src="../assets/noche-de-tonada-2026.webp" width="400"/>
+<div class="wd-text">
+<p class="wtag" data-i18n="wk-tonada-tag">Concierto · 2026</p>
+<h3 id="wd-tonada-h">Noche de Tonada</h3>
+<p class="wd-meta" data-i18n="wk-tonada-meta">Panke Culture, Berlín · 6 sep 2026</p>
+<p data-i18n="wk-tonada-p1">Palo Santo trajo a Tonada a Berlín para una noche de bullerengue en Panke Culture, junto a Calentura Berlin y Somos Somos Somos.</p>
+</div>
+</div>
+</dialog>
 <section id="contact">
 <div class="sw">
 <div class="sh rv"><div class="sr"></div><h2 class="st" data-i18n="nav-contact">Contacto</h2><div class="sr"></div></div>
@@ -666,7 +756,7 @@
 </a>
 <p class="fc" data-i18n="footer-copy">© 2026 Palo Santo · Berlín</p>
 <nav class="fl">
-<a data-i18n="nav-about" href="#about">Nosotros</a><a data-i18n="nav-music" href="#music">Música</a><a data-i18n="nav-press" href="#press">Fotos</a><a data-i18n="nav-concerts" href="#concerts">Conciertos</a><a data-i18n="nav-rhythms" href="our-rhythms.html">Nuestros Ritmos</a><a data-i18n="nav-contact" href="#contact">Contacto</a>
+<a data-i18n="nav-about" href="#about">Nosotros</a><a data-i18n="nav-music" href="#music">Música</a><a data-i18n="nav-press" href="#press">Fotos</a><a data-i18n="nav-concerts" href="#concerts">Conciertos</a><a data-i18n="nav-work" href="#work">Trabajo</a><a data-i18n="nav-rhythms" href="our-rhythms.html">Nuestros Ritmos</a><a data-i18n="nav-contact" href="#contact">Contacto</a>
 </nav>
 </footer>
 <script>
@@ -918,7 +1008,7 @@
 // ── i18n ──
 const T={
   en:{
-    'nav-about':'About','nav-music':'Music','nav-press':'Press','nav-concerts':'Concerts','nav-rhythms':'Our Rhythms','nav-contact':'Contact',
+    'nav-about':'About','nav-music':'Music','nav-press':'Press','nav-concerts':'Concerts','nav-work':'Work','nav-rhythms':'Our Rhythms','nav-contact':'Contact',
     'hero-listen':'Listen Now','hero-book':'Book the Band',
     'about-p1':'<strong>PALO SANTO</strong> is a Berlin-based band rooted in the music of Colombia\'s Caribbean coast. Their full-band format is an ongoing experiment: it takes traditional rhythms as its foundation and transforms them for international stages, adding bass, guitar and e-drums to give new textures to the soundtrack of a collective cultural memory.',
     'about-p2':'But the experiment only works because the tradition came first. Palo Santo was formed playing traditional rhythms for folk dance groups, a practice the band keeps today by collaborating with theatre and dance companies. Cumbia, Bullerengue and Porro, played the way they should be and with deep respect for their roots.',
@@ -926,11 +1016,19 @@ const T={
     'about-tag':'Afro Colombian Caribbean Rhythms',
     'about-rhythms-link':'Want to know more? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Read about cumbia and bullerengue</a>.',
     'ep-soon-tag':'Latest Release','ep-listen':'Listen Now','hero-h1':'Palo Santo · Colombian Caribbean music from Berlin','concerts-more':'Show more',
+    'wk-more':'Read more','wk-contextos-tag':'Dance theatre · 2025','wk-contextos-sum':'Live music for a dance theatre exchange between Cartagena and Berlin.',
+    'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlin · 4–6 Sep 2025',
+    'wk-contextos-p1':'Contextos is a cultural and artistic exchange between Memorias Danza Teatro, a company from Cartagena, Colombia, and Schw3rpunkt Kollektiv from Berlin. Led by choreographers Alex May and Gabriel Galíndez Cruz, young dancers from both cities bring their own context and history to one question: how do the places we come from shape the way we live in our bodies? The piece takes its title from a shared idea, "I am because we are".',
+    'wk-contextos-p2':'The work is rooted in the bailes cantados, the sung dances of the Afro-Colombian Caribbean, which meet contemporary movement on stage. Palo Santo played it live: Diana Cepeda, Benjamin Sarmiento, Federico Hernandez and Marly Herazo, with music composed by Luis David Herrera Jiménez.',
+    'wk-contextos-p3':'The project was selected for the Goethe-Institut International Co-production Fund (2024, round 14). It began with a remote research phase, followed by residencies in Cartagena and Berlin, and was presented at ACUD Theater on 4, 5 and 6 September 2025 as part of Plataforma Berlin Festival. The run sold out.',
+    'wk-link-acud':'ACUD Theater programme (German)','wk-link-goethe':'Goethe-Institut project page (German)','wk-link-eu':'El Universal article (Spanish)',
+    'wk-tonada-tag':'Concert · 2026','wk-tonada-sum':'Palo Santo brought Tonada to Berlin for a night of bullerengue.','wk-tonada-meta':'Panke Culture, Berlin · 6 Sep 2026',
+    'wk-tonada-p1':'Palo Santo brought Tonada to Berlin for a night of bullerengue at Panke Culture, together with Calentura Berlin and Somos Somos Somos.',
     'concerts-title':'Recent Concerts',
     'footer-copy':'© 2026 Palo Santo · Berlin'
   },
   es:{
-    'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto',
+    'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-work':'Trabajo','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto',
     'hero-listen':'Escuchar','hero-book':'Contratar la Banda',
     'about-p1':'<strong>PALO SANTO</strong> es una banda de Berlín con raíces en la música de la costa Caribe colombiana. Su formato completo es un experimento en marcha: toma los ritmos tradicionales como base y los transforma para tarimas internacionales. Agrega bajo, guitarra y e-drums para darle nuevas texturas a la banda sonora de una memoria cultural colectiva.',
     'about-p2':'Pero el experimento solo funciona porque la tradición vino primero. Palo Santo se formó montando ritmos tradicionales para grupos de baile folclórico, una costumbre que mantiene hoy colaborando con grupos de teatro y danza. Cumbia, Bullerengue y Porro, tocados como se debe y con mucho respeto a sus raíces.',
@@ -938,6 +1036,14 @@ const T={
     'about-tag':'Ritmos Afrocolombianos del Caribe',
     'about-rhythms-link':'¿Quieres saber más? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Lee sobre la cumbia y el bullerengue</a>.',
     'ep-soon-tag':'Nuevo lanzamiento','ep-listen':'Escuchar','hero-h1':'Palo Santo · Música del Caribe colombiano desde Berlín','concerts-more':'Ver más',
+    'wk-more':'Leer más','wk-contextos-tag':'Danza teatro · 2025','wk-contextos-sum':'Música en vivo para un intercambio de danza teatro entre Cartagena y Berlín.',
+    'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlín · 4–6 sep 2025',
+    'wk-contextos-p1':'Contextos es un intercambio cultural y artístico entre Memorias Danza Teatro, una compañía de Cartagena, Colombia, y Schw3rpunkt Kollektiv, de Berlín. Bajo la dirección de los coreógrafos Alex May y Gabriel Galíndez Cruz, jóvenes bailarines de ambas ciudades aportan su propio contexto y su historia a una pregunta: ¿cómo moldean los lugares de donde venimos la forma en que habitamos el cuerpo? La obra toma su título de una idea compartida: "Yo soy porque nosotros somos".',
+    'wk-contextos-p2':'La obra tiene sus raíces en los bailes cantados del Caribe afrocolombiano, que se encuentran en escena con el movimiento contemporáneo. Palo Santo la tocó en vivo: Diana Cepeda, Benjamin Sarmiento, Federico Hernandez y Marly Herazo, con música compuesta por Luis David Herrera Jiménez.',
+    'wk-contextos-p3':'El proyecto fue seleccionado por el Fondo Internacional de Coproducción del Goethe-Institut (2024, ronda 14). Empezó con una fase de investigación a distancia, seguida de residencias en Cartagena y Berlín, y se presentó en el ACUD Theater el 4, 5 y 6 de septiembre de 2025 dentro del Plataforma Berlin Festival. Las funciones se agotaron.',
+    'wk-link-acud':'Programa del ACUD Theater (alemán)','wk-link-goethe':'Página del proyecto en el Goethe-Institut (alemán)','wk-link-eu':'Artículo de El Universal (español)',
+    'wk-tonada-tag':'Concierto · 2026','wk-tonada-sum':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue.','wk-tonada-meta':'Panke Culture, Berlín · 6 sep 2026',
+    'wk-tonada-p1':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue en Panke Culture, junto a Calentura Berlin y Somos Somos Somos.',
     'concerts-title':'Conciertos Recientes',
     'footer-copy':'© 2026 Palo Santo · Berlín'
   }
@@ -956,6 +1062,19 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
   try{localStorage.setItem('ps-lang',PAGE_LANG==='en'?'es':'en')}catch(_){}
   if(location.hash){e.preventDefault();location.href=a.href+location.hash;}
 });
+</script>
+<script>
+  // ── Work articles: open a card in a dialog ──
+  (function(){
+    const L={en:'Close',es:'Cerrar'};
+    document.querySelectorAll('.wd-x').forEach(b=>b.setAttribute('aria-label',L[document.documentElement.lang]||L.en));
+    document.querySelectorAll('[data-wd]').forEach(card=>{
+      const d=document.getElementById(card.dataset.wd);
+      card.addEventListener('click',()=>{d.showModal();document.body.style.overflow='hidden';});
+      d.addEventListener('close',()=>{document.body.style.overflow='';});
+      d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-wd-close]'))d.close();});
+    });
+  })();
 </script>
 <script>
   // ── Mobile menu ──
