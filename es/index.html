@@ -259,6 +259,8 @@
     .wd-text p{font-size:1rem;font-weight:300;line-height:1.85;color:rgba(245,242,240,.85);margin-bottom:16px;text-align:left}
     .wd-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
     .wd-links a{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--p);text-decoration:none;border:1px solid var(--bp);border-radius:999px;padding:9px 18px;transition:background-color .3s,border-color .3s}
+    .wd-video{padding:0 36px 24px}
+    .wd-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--dk)}
     .wd-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 36px}
     .wd-gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
     .wd-credit{padding:14px 36px 32px;font-size:.8rem;letter-spacing:.04em;color:rgba(245,242,240,.7)}
@@ -272,6 +274,7 @@
       .wd-img{max-height:50vh;object-fit:contain;border-radius:22px 22px 0 0}
       .wd-text{padding:24px 22px 8px}
       .wd-gal{grid-template-columns:1fr;padding:0 22px}
+      .wd-video{padding:0 22px 20px}
       .wd-credit{padding:12px 22px 28px}
     }
 
@@ -721,6 +724,9 @@
 </div>
 </div>
 </div>
+<div class="wd-video">
+<iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" data-src="https://www.youtube-nocookie.com/embed/ehi_NbVVH1U" referrerpolicy="strict-origin-when-cross-origin" title="Contextos"></iframe>
+</div>
 <div class="wd-gal">
 <img alt="Two dancers share a smile on stage during Contextos" height="667" loading="lazy" src="../assets/contextos-1.webp" width="1000"/>
 <img alt="Dancers of Contextos reaching toward each other on stage" height="667" loading="lazy" src="../assets/contextos-2.webp" width="1000"/>
@@ -1083,8 +1089,9 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
     document.querySelectorAll('.wd-x').forEach(b=>b.setAttribute('aria-label',L[document.documentElement.lang]||L.en));
     document.querySelectorAll('[data-wd]').forEach(card=>{
       const d=document.getElementById(card.dataset.wd);
-      card.addEventListener('click',()=>{d.showModal();document.body.style.overflow='hidden';});
-      d.addEventListener('close',()=>{document.body.style.overflow='';});
+      const frames=d.querySelectorAll('iframe[data-src]');
+      card.addEventListener('click',()=>{frames.forEach(f=>{if(!f.src)f.src=f.dataset.src;});d.showModal();document.body.style.overflow='hidden';});
+      d.addEventListener('close',()=>{document.body.style.overflow='';frames.forEach(f=>f.removeAttribute('src'));});
       d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-wd-close]'))d.close();});
     });
   })();
