@@ -240,10 +240,14 @@
     .wtitle{font-size:1.25rem;font-weight:700;line-height:1.25}
     .wsum{font-size:.95rem;font-weight:300;line-height:1.65;color:rgba(245,242,240,.75)}
     .wmore{margin-top:auto;padding-top:10px;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--p)}
-    .wd{margin:auto;color-scheme:dark;padding:0;border:1px solid var(--bp);border-radius:22px;background:var(--dw);color:var(--w);width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+    .wd{margin:auto;color-scheme:dark;padding:0;border:1px solid var(--bp);border-radius:22px;background:var(--dw);color:var(--w);width:min(900px,calc(100vw - 64px));max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+    .wd::-webkit-scrollbar{display:none}
     .wd::backdrop{background:rgba(6,4,6,.94)}
-    .wd-in{display:grid;grid-template-columns:minmax(0,320px) 1fr}
-    .wd-img{display:block;width:100%;height:auto;align-self:start;background:var(--dk);border-radius:22px 0 0 0}
+    .wd-in{display:grid;grid-template-columns:minmax(0,360px) 1fr}
+    .wd-pic{display:flex;align-items:center;justify-content:center;padding:32px 0 32px 32px}
+    .wd-img{display:block;width:100%;height:auto;background:var(--dk);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+    .wd-long .wd-pic{align-items:flex-start;padding-top:max(32px,calc((100dvh - 64px)/2 - 205px))}
+    .wd-long .wd-img{position:sticky;top:max(32px,calc((100dvh - 64px)/2 - 205px))}
     .wd-text{padding:40px 36px 36px;text-align:left}
     .wd-text h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.15;margin:6px 0 10px}
     .wd-meta{font-size:.8rem;letter-spacing:.06em;color:rgba(245,242,240,.7);margin-bottom:22px}
@@ -255,14 +259,17 @@
     .wd-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 36px}
     .wd-gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
     .wd-credit{padding:14px 36px 32px;font-size:.8rem;letter-spacing:.04em;color:rgba(245,242,240,.7)}
-    .wd-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(10,8,9,.7);border:1px solid var(--bp);border-radius:999px;color:var(--w);cursor:pointer;z-index:2}
+    .wd-x{position:sticky;top:12px;margin:12px 12px -56px auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(10,8,9,.7);border:1px solid var(--bp);border-radius:999px;color:var(--w);cursor:pointer;z-index:2}
     .wd-x:focus-visible,.wd-links a:focus-visible{outline:2px solid var(--p);outline-offset:3px}
     @media(hover:hover){.wcard:hover{border-color:var(--p);box-shadow:0 20px 50px rgba(0,0,0,.5)}.wd-links a:hover{background:rgba(165,95,245,.1);border-color:var(--p)}}
     @media(prefers-reduced-motion:no-preference){.wd[open]{animation:wdin .25s ease-out}@keyframes wdin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
     @media(max-width:768px){
       .wgrid{grid-template-columns:1fr}
       .wd-in{grid-template-columns:1fr}
-      .wd-img{max-height:50vh;object-fit:contain;border-radius:22px 22px 0 0}
+      .wd{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+      .wd-pic,.wd-long .wd-pic{padding:56px 22px 4px;align-items:center}
+      .wd-long .wd-img{position:static}
+      .wd-img{width:auto;max-width:100%;max-height:44vh;object-fit:contain}
       .wd-text{padding:24px 22px 8px}
       .wd-gal{grid-template-columns:1fr;padding:0 22px}
       .wd-video{padding:0 22px 20px}
@@ -710,10 +717,12 @@
   </div>
 </section>
 
-<dialog class="wd" id="wd-contextos" aria-labelledby="wd-contextos-h">
+<dialog class="wd wd-long" id="wd-contextos" aria-labelledby="wd-contextos-h">
   <button type="button" class="wd-x" data-wd-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="wd-in">
-    <img class="wd-img" width="3880" height="4752" src="assets/contextos.webp" alt="Contextos flyer" loading="lazy">
+    <div class="wd-pic">
+      <img class="wd-img" width="3880" height="4752" src="assets/contextos.webp" alt="Contextos flyer" loading="lazy">
+    </div>
     <div class="wd-text">
       <p class="wtag" data-i18n="wk-contextos-tag">Dance theatre · 2025</p>
       <h3 id="wd-contextos-h">Contextos</h3>
@@ -743,7 +752,9 @@
 <dialog class="wd" id="wd-tonada" aria-labelledby="wd-tonada-h">
   <button type="button" class="wd-x" data-wd-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="wd-in">
-    <img class="wd-img" width="400" height="499" src="assets/noche-de-tonada-2026.webp" alt="Noche de Tonada flyer" loading="lazy">
+    <div class="wd-pic">
+      <img class="wd-img" width="400" height="499" src="assets/noche-de-tonada-2026.webp" alt="Noche de Tonada flyer" loading="lazy">
+    </div>
     <div class="wd-text">
       <p class="wtag" data-i18n="wk-tonada-tag">Concert · 2026</p>
       <h3 id="wd-tonada-h">Noche de Tonada</h3>
