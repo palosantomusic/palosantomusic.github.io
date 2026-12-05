@@ -287,6 +287,11 @@
     }
 
     #work .csec{max-width:900px}
+    #hero{padding-bottom:48px}
+    .fac{max-width:600px;margin:64px auto 0!important;text-align:left}
+    .fac{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+    .fac li{font-size:clamp(.95rem,1.4vw,1.05rem);font-weight:300;line-height:1.9;color:rgba(245,242,240,.68);padding-left:22px;border-left:2px solid #a55ff5}
+    @media(max-width:768px){#hero{padding-bottom:36px}.fac{margin-top:44px!important}}
     .hintro{text-align:center}
   </style>
 </head>
@@ -334,11 +339,16 @@
 <!-- ── HERO ── -->
 <section id="hero">
   <h1 class="htitle rv d1" data-i18n="nav-work">Work</h1>
-  <p class="hintro rv d2" data-i18n="hero-intro">Besides being an Afro-Colombian music group, Palo Santo also aims to be a facilitator: creating spaces for music, dance and culture. Here is some of that work.</p>
+  <p class="hintro rv d2" data-i18n="hero-intro">Palo Santo is a band, and also a cultural facilitator. When an idea or a project moves with our music, we try to support it with whatever we have: our drums, our voices, our space.</p>
   <div class="hcta rv d3">
     <a href="index.html#music" class="btn btn-p" data-i18n="hero-cta-listen">Listen Now</a>
     <a href="mailto:palosantomusicberlin@gmail.com" class="btn btn-o" data-i18n="hero-cta-book">Book the Band</a>
   </div>
+  <ul class="fac rv d3">
+    <li data-i18n="fac-1">When Alex May came to Berlin with Memorias Danza Teatro, we played the music live for their performance.</li>
+    <li data-i18n="fac-2">The next year, Canoa Folk brought Alex back to choreograph their bullerengue for the Carnival of Cultures, and we were the band.</li>
+    <li data-i18n="fac-3">When Tonada, from Barranquilla, was on tour and looking for a place in Berlin, we opened the space for their concert. Diana and Silvia helped set the voices and sang in the choir, Federico ran the door, and that night the Vacile Collective was born.</li>
+  </ul>
 </section>
 
 <!-- ── WORK ── -->
@@ -462,7 +472,10 @@
 const T={
   en:{
     'nav-about':'About','nav-music':'Music','nav-concerts':'Concerts','nav-work':'Work','nav-rhythms':'Our Rhythms','nav-contact':'Contact','hero-cta-listen':'Listen Now','hero-cta-book':'Book the Band',
-    'hero-intro':'Besides being an Afro-Colombian music group, Palo Santo also aims to be a facilitator: creating spaces for music, dance and culture. Here is some of that work.',
+    'hero-intro':'Palo Santo is a band, and also a cultural facilitator. When an idea or a project moves with our music, we try to support it with whatever we have: our drums, our voices, our space.',
+    'fac-1':'When Alex May came to Berlin with Memorias Danza Teatro, we played the music live for their performance.',
+    'fac-2':'The next year, Canoa Folk brought Alex back to choreograph their bullerengue for the Carnival of Cultures, and we were the band.',
+    'fac-3':'When Tonada, from Barranquilla, was on tour and looking for a place in Berlin, we opened the space for their concert. Diana and Silvia helped set the voices and sang in the choir, Federico ran the door, and that night the Vacile Collective was born.',
     'wk-more':'Read more','wk-contextos-tag':'Dance theatre · 2025','wk-contextos-sum':'Live music for a dance theatre exchange between Cartagena and Berlin.',
     'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlin · 4–6 Sep 2025',
     'wk-contextos-p1':'Contextos is a cultural and artistic exchange between Memorias Danza Teatro, a company from Cartagena, Colombia, and Schw3rpunkt Kollektiv from Berlin. Led by choreographers Alex May and Gabriel Galíndez Cruz, young dancers from both cities bring their own context and history to one question: how do the places we come from shape the way we live in our bodies? The piece takes its title from a shared idea, "I am because we are".',
@@ -478,7 +491,10 @@ const T={
   },
   es:{
     'nav-about':'Nosotros','nav-music':'Música','nav-concerts':'Conciertos','nav-work':'Trabajo','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto','hero-cta-listen':'Escuchar','hero-cta-book':'Contratar la Banda',
-    'hero-intro':'Además de ser un grupo de música afrocolombiana, Palo Santo tiene como objetivo ser también facilitador: crear espacios para la música, el baile y la cultura. Esto es parte de ese trabajo.',
+    'hero-intro':'Palo Santo es una banda, y también un facilitador cultural. Cuando una idea o un proyecto se mueve con nuestra música, intentamos apoyarlo con lo que tenemos: nuestros tambores, nuestras voces, nuestro espacio.',
+    'fac-1':'Cuando Alex May llegó a Berlín con Memorias Danza Teatro, pusimos la música y la tocamos en vivo para su presentación.',
+    'fac-2':'Al año siguiente, Canoa Folk trajo de nuevo a Alex para coreografiar su bullerengue en el Carnaval de las Culturas, y nosotros fuimos la banda.',
+    'fac-3':'Cuando Tonada, de Barranquilla, estaba de gira y buscaba un lugar en Berlín, les abrimos el espacio para su concierto. Diana y Silvia ayudaron a montar las voces y cantaron en el coro, Federico estuvo en la puerta, y esa noche nació el Vacile Collective.',
     'wk-more':'Leer más','wk-contextos-tag':'Danza teatro · 2025','wk-contextos-sum':'Música en vivo para un intercambio de danza teatro entre Cartagena y Berlín.',
     'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlín · 4–6 sep 2025',
     'wk-contextos-p1':'Contextos es un intercambio cultural y artístico entre Memorias Danza Teatro, una compañía de Cartagena, Colombia, y Schw3rpunkt Kollektiv, de Berlín. Bajo la dirección de los coreógrafos Alex May y Gabriel Galíndez Cruz, jóvenes bailarines de ambas ciudades aportan su propio contexto y su historia a una pregunta: ¿cómo moldean los lugares de donde venimos la forma en que habitamos el cuerpo? La obra toma su título de una idea compartida: "Yo soy porque nosotros somos".',
