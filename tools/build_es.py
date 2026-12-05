@@ -29,6 +29,16 @@ PAGES = {
         "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
         "group": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
     },
+    "work.html": {
+        "out": "es/work.html",
+        "en_url": BASE + "work.html",
+        "es_url": BASE + "es/work.html",
+        "title": "Trabajo: danza teatro, conciertos y proyectos culturales | Palo Santo",
+        "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Noche de Tonada y más.",
+        "social": "Palo Santo es una banda afrocolombiana en Berlín que también crea espacios para la música, el baile y la cultura.",
+        "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Noche de Tonada, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
+        "group": "Banda del Caribe colombiano con sede en Berlín que también facilita espacios para la música, el baile y la cultura.",
+    },
     "our-rhythms.html": {
         "out": "es/our-rhythms.html",
         "en_url": BASE + "our-rhythms.html",
@@ -102,7 +112,7 @@ def build(name: str, cfg: dict) -> None:
 
     # Language switch points back to English.
     btn = soup.select_one("#lang-btn")
-    btn["href"] = "../" if name == "index.html" else "../our-rhythms.html"
+    btn["href"] = "../" if name == "index.html" else "../" + name
     btn["hreflang"] = "en"
     btn["lang"] = "en"
     btn["aria-label"] = "View in English"

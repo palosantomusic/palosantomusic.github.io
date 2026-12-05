@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.github.io/es/our-rhythms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.github.io/our-rhythms.html"/>
   </url>
+  <url>
+    <loc>https://palosantomusic.github.io/work.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.github.io/work.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.github.io/es/work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.github.io/work.html"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.github.io/es/work.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.github.io/work.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.github.io/es/work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.github.io/work.html"/>
+  </url>
 </urlset>
