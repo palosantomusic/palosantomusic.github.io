@@ -104,7 +104,7 @@ def build(name: str, cfg: dict) -> None:
 
     # Relative URLs -> one level up.
     for tag in soup.find_all(True):
-        for attr in ("src", "href", "poster"):
+        for attr in ("src", "href", "poster", "data-full"):
             if tag.has_attr(attr):
                 tag[attr] = to_parent(tag[attr])
     for style in soup.find_all("style"):
