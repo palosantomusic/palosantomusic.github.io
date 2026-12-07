@@ -361,14 +361,6 @@
     .btn,.bsub,.soc,.cmore-btn,#lang-btn,.faq-q,#menu-btn{transition:background-color .3s,color .3s,border-color .3s,opacity .2s,transform .16s ease-out}
     .btn:active,.bsub:active,.soc:active,.cmore-btn:active,#lang-btn:active,#menu-btn:active{transform:scale(.97)}
     .faq-q:active{transform:scale(.99)}
-    @media(max-width:768px){
-      #topbar #topbar-nav{opacity:0!important;transform:translateY(-8px);transition:opacity .15s var(--ease-out),transform .15s var(--ease-out),display .15s allow-discrete,overlay .15s allow-discrete}
-      #topbar #topbar-nav.open{opacity:1!important;transform:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),display .2s allow-discrete,overlay .2s allow-discrete}
-      @starting-style{#topbar #topbar-nav.open{opacity:0!important;transform:translateY(-8px)}}
-    }
-    @media (prefers-reduced-motion: reduce){
-      #topbar-nav,#topbar-nav.open{transform:none!important}
-    }
     /* ── Review fixes: faster entrances, safe areas ── */
     .rv{transform:translateY(12px);transition:opacity .45s var(--ease-out,ease-out),transform .45s var(--ease-out,ease-out)}
     .d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
@@ -420,10 +412,7 @@
     @media(max-width:768px){
       .tb-right{gap:4px}
       #menu-btn{display:flex}
-      #topbar-nav{position:fixed;top:44px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:rgba(10,8,9,.98);padding:8px 16px 24px;border-bottom:1px solid rgba(165,95,245,.15)}
-      #topbar-nav.open{display:flex}
       #topbar-nav a,#topbar-nav a:not([href="our-rhythms.html"]){display:block;font-size:.95rem;letter-spacing:.12em;padding:14px 4px;opacity:.85}
-      #topbar-nav a+a{border-top:1px solid rgba(245,242,240,.06)}
     }
     @media(hover:hover){
       #topbar-nav a:hover{opacity:1}
@@ -439,6 +428,34 @@
       .bsub:hover{background:transparent;color:var(--p)}
       .fl a:hover{opacity:.85}
       .cmore-btn:hover{border-color:var(--p);background:rgba(165,95,245,.08)}
+    }
+      /* ── Mobile menu: full-screen sheet (replaces the old drop-down) ── */
+    .mnav-foot{display:none}
+    @media(max-width:768px){
+      html.menu-open{overflow:hidden}
+      html.menu-open #topbar{background:#0a0809}
+      html.menu-open #topbar-logo{opacity:1;pointer-events:auto}
+      #topbar #topbar-nav{position:fixed;top:calc(44px + env(safe-area-inset-top));left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:24px max(24px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:#0a0809;border:0;overflow-y:auto;overscroll-behavior:contain;transform:none;opacity:0!important;visibility:hidden;pointer-events:none!important;transition:opacity .16s var(--ease-out),visibility 0s linear .16s}
+      #topbar #topbar-nav.open{opacity:1!important;visibility:visible;pointer-events:auto!important;transition:opacity .22s var(--ease-out),visibility 0s}
+      #topbar #topbar-nav>a{display:block;width:fit-content;font-size:clamp(1.75rem,8.5vw,2.25rem);font-weight:700;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;color:var(--w);padding:11px 0;border:0;opacity:0;transform:translateY(10px);transition:opacity .16s var(--ease-out),transform .16s var(--ease-out),color .2s}
+      #topbar #topbar-nav.open>a{opacity:1;transform:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),color .2s}
+      #topbar #topbar-nav.open>a:nth-of-type(2){transition-delay:.04s}
+      #topbar #topbar-nav.open>a:nth-of-type(3){transition-delay:.08s}
+      #topbar #topbar-nav.open>a:nth-of-type(4){transition-delay:.12s}
+      #topbar #topbar-nav.open>a:nth-of-type(5){transition-delay:.16s}
+      #topbar #topbar-nav.open>a:nth-of-type(6){transition-delay:.2s}
+      #topbar #topbar-nav>a:active,#topbar #topbar-nav>a[aria-current]{color:var(--p)}
+      #topbar #topbar-nav .mnav-foot{display:flex;flex-direction:column;gap:20px;margin-top:auto;padding-top:28px;border-top:1px solid rgba(165,95,245,.18);opacity:0;transition:opacity .16s var(--ease-out)}
+      #topbar #topbar-nav.open .mnav-foot{opacity:1;transition:opacity .3s var(--ease-out) .22s}
+      #topbar #topbar-nav .mnav-foot a{border:0;opacity:1;letter-spacing:.22em}
+      #topbar #topbar-nav .mnav-foot .btn{display:block;text-align:center;font-size:.75rem;padding:15px 24px;border:1.5px solid var(--pd);border-radius:999px}
+      .mnav-soc{display:flex;gap:12px}
+      #topbar #topbar-nav .mnav-soc a{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid rgba(165,95,245,.3);border-radius:999px;color:var(--w);transition:border-color .2s,color .2s,transform .16s var(--ease-out)}
+      #topbar #topbar-nav .mnav-soc a:active{transform:scale(.97);border-color:var(--p);color:var(--p)}
+      #menu-btn path{transition:transform .25s var(--ease-out)}
+    }
+    @media(max-width:768px) and (prefers-reduced-motion:reduce){
+      #topbar #topbar-nav>a{transform:none!important}
     }
   </style>
 </head>
@@ -471,6 +488,13 @@
     <a href="#concerts" data-i18n="nav-concerts">Concerts</a>
     <a href="our-rhythms.html" data-i18n="nav-rhythms">Our Rhythms</a>
     <a href="#contact" data-i18n="nav-contact">Contact</a>
+    <div class="mnav-foot">
+      <a href="mailto:palosantomusicberlin@gmail.com" class="btn btn-p" data-i18n="menu-book">Book the Band</a>
+      <div class="mnav-soc">
+        <a href="https://www.instagram.com/palosantomusic/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.3 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.3 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.0 8.3 0 8.7 0 12s0 3.7.1 4.9C.3 21.3 2.7 23.7 7.1 23.9 8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 12 5.8zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></a>
+        <a href="https://www.youtube.com/@PaloSantoColetera" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg></a>
+      </div>
+    </div>
   </nav>
   </div>
 </div>
@@ -934,7 +958,7 @@
 // ── i18n ──
 const T={
   en:{
-    'nav-about':'About','nav-music':'Music','nav-press':'Press','nav-concerts':'Concerts','nav-work':'Work','nav-rhythms':'Our Rhythms','nav-contact':'Contact',
+    'nav-about':'About','nav-music':'Music','nav-press':'Press','nav-concerts':'Concerts','nav-work':'Work','nav-rhythms':'Our Rhythms','nav-contact':'Contact','menu-book':'Book the Band',
     'hero-listen':'Listen Now','hero-book':'Book the Band',
     'about-p1':'<strong>PALO SANTO</strong> is a Berlin-based band rooted in the music of Colombia\'s Caribbean coast. Their full-band format is an ongoing experiment: it takes traditional rhythms as its foundation and transforms them for international stages, adding bass, guitar and e-drums to give new textures to the soundtrack of a collective cultural memory.',
     'about-p2':'But the experiment only works because the tradition came first. Palo Santo was formed playing traditional rhythms for folk dance groups, a practice the band keeps today by collaborating with theatre and dance companies. Cumbia, Bullerengue and Porro, played the way they should be and with deep respect for their roots.',
@@ -946,7 +970,7 @@ const T={
     'footer-copy':'© 2026 Palo Santo · Berlin'
   },
   es:{
-    'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-work':'Trabajo','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto',
+    'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-work':'Trabajo','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto','menu-book':'Contratar la Banda',
     'hero-listen':'Escuchar','hero-book':'Contratar la Banda',
     'about-p1':'<strong>PALO SANTO</strong> es una banda de Berlín con raíces en la música de la costa Caribe colombiana. Su formato completo es un experimento en marcha: toma los ritmos tradicionales como base y los transforma para tarimas internacionales. Agrega bajo, guitarra y e-drums para darle nuevas texturas a la banda sonora de una memoria cultural colectiva.',
     'about-p2':'Pero el experimento solo funciona porque la tradición vino primero. Palo Santo se formó montando ritmos tradicionales para grupos de baile folclórico, una costumbre que mantiene hoy colaborando con grupos de teatro y danza. Cumbia, Bullerengue y Porro, tocados como se debe y con mucho respeto a sus raíces.',
@@ -978,10 +1002,14 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
   (function(){
     const btn=document.getElementById('menu-btn'),nav=document.getElementById('topbar-nav');
     if(!btn||!nav)return;
-    const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+    const root=document.documentElement,small=matchMedia('(max-width:768px)');
+    const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);root.classList.toggle('menu-open',o&&small.matches)};
     btn.addEventListener('click',()=>set(!nav.classList.contains('open')));
-    nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+    document.getElementById('topbar').addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open'))set(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
+    small.addEventListener('change',()=>{if(!small.matches)set(false)});
+    const here=location.pathname.split('/').pop()||'index.html';
+    nav.querySelectorAll(':scope>a').forEach(a=>{if(a.getAttribute('href')===here)a.setAttribute('aria-current','page')});
   })();
 </script>
 <script>
