@@ -570,13 +570,13 @@
         <div class="cdate"><div class="cdate-day">06</div><div class="cdate-mon">Dec</div><div class="cdate-yr">2026</div></div>
         <div class="cinfo"><div class="cname">Folkolumbianisch! Luces por el Pacífico</div><div class="cvenue">KulturMarktHalle · Berlin Prenzlauer Berg</div></div>
         <span class="ctag">Festival</span>
-        <img width="640" height="800" class="cthumb" src="assets/folkolumbianisch-2026.webp" alt="Folkolumbianisch! Luces por el Pacífico flyer" loading="lazy">
+        <img width="400" height="500" class="cthumb" src="assets/folkolumbianisch-2026.webp" data-full="assets/folkolumbianisch-2026-full.webp" alt="Folkolumbianisch! Luces por el Pacífico flyer" loading="lazy">
       </div>
       <div class="citem rv d1">
         <div class="cdate"><div class="cdate-day">05</div><div class="cdate-mon">Dec</div><div class="cdate-yr">2026</div></div>
         <div class="cinfo"><div class="cname">Prevelitas · Una Luz por Colombia</div><div class="cvenue">Mommsenstadion Bar · Berlin Westend</div></div>
         <span class="ctag">Festival</span>
-        <img width="400" height="625" class="cthumb" src="assets/una-luz-por-colombia-2026.webp" alt="Prevelitas · Una Luz por Colombia flyer" loading="lazy">
+        <img width="400" height="625" class="cthumb" src="assets/una-luz-por-colombia-2026.webp" data-full="assets/una-luz-por-colombia-2026-full.webp" alt="Prevelitas · Una Luz por Colombia flyer" loading="lazy">
       </div>
       <div class="citem rv d2">
         <div class="cdate"><div class="cdate-day">03</div><div class="cdate-mon">Oct</div><div class="cdate-yr">2026</div></div>
@@ -720,7 +720,7 @@
   document.body.appendChild(prev);
   document.querySelectorAll('.cthumb').forEach(img=>{
     img.addEventListener('mouseenter',e=>{
-      prev.src=img.src;
+      prev.src=img.dataset.full||img.src;
       prev.classList.add('show');
     });
     img.addEventListener('mousemove',e=>{
@@ -1018,7 +1018,7 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
     label(); new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     function show(i){
       cur=(i+items.length)%items.length; const it=items[cur];
-      big.src=it.img.currentSrc||it.img.src; big.alt=it.img.alt;
+      big.src=it.img.dataset.full||it.img.currentSrc||it.img.src; big.alt=it.img.alt;
       $('fv-name').textContent=it.name; $('fv-meta').textContent=it.date+' · '+it.venue;
       $('fv-count').textContent=(cur+1)+' '+t('of')+' '+items.length;
     }
