@@ -239,7 +239,8 @@
     }
       /* ── WORK ── */
     #work{background:transparent}
-    .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:0 auto}
+    .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1120px;margin:0 auto}
+    .wd-text h4{font-size:1.05rem;font-weight:600;letter-spacing:.02em;margin:26px 0 8px}
     .wcard{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--pn);border:1px solid var(--bp);border-radius:16px;overflow:hidden;cursor:pointer;color:var(--w);font-family:'SUSE',sans-serif;transition:transform .16s ease-out,border-color .3s,box-shadow .3s}
     .wcard:active{transform:scale(.98)}
     .wcard:focus-visible{outline:2px solid var(--p);outline-offset:3px}
@@ -387,7 +388,16 @@
 <span class="wmore" data-i18n="wk-more">Leer más</span>
 </span>
 </button>
-<button class="wcard rv d1" data-wd="wd-tonada" type="button">
+<button class="wcard rv d1" data-wd="wd-kdk" type="button">
+<img alt="Comparsa No. 43 of Canoafolk, Memorias Danza Teatro and Palo Santo at the Karneval der Kulturen parade" height="940" loading="lazy" src="../assets/WfogeTJbmbyOEQWtBKNysZbC.webp" width="1080"/>
+<span class="wbody">
+<span class="wtag" data-i18n="wk-kdk-tag">Carnaval · 2026</span>
+<span class="wtitle">Karneval der Kulturen</span>
+<span class="wsum" data-i18n="wk-kdk-sum">Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.</span>
+<span class="wmore" data-i18n="wk-more">Leer más</span>
+</span>
+</button>
+<button class="wcard rv d2" data-wd="wd-tonada" type="button">
 <img alt="Noche de Tonada flyer" height="499" loading="lazy" src="../assets/noche-de-tonada-2026.webp" width="400"/>
 <span class="wbody">
 <span class="wtag" data-i18n="wk-tonada-tag">Concierto · 2026</span>
@@ -429,6 +439,23 @@
 <img alt="Dancers in motion with the Palo Santo musicians at the back of the stage" height="667" loading="lazy" src="../assets/contextos-3.webp" width="1000"/>
 </div>
 <p class="wd-credit" data-i18n="wk-contextos-credit">Fotos: Alfredo Marimon, Tere Gaviria y David Bucheli (documentación fotográfica).</p>
+</dialog>
+<dialog aria-labelledby="wd-kdk-h" class="wd" id="wd-kdk">
+<button class="wd-x" data-wd-close="" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div class="wd-in">
+<div class="wd-pic">
+<img alt="Comparsa No. 43 of Canoafolk, Memorias Danza Teatro and Palo Santo at the Karneval der Kulturen parade" class="wd-img" height="940" loading="lazy" src="../assets/WfogeTJbmbyOEQWtBKNysZbC.webp" width="1080"/>
+</div>
+<div class="wd-text">
+<p class="wtag" data-i18n="wk-kdk-tag">Carnaval · 2026</p>
+<h3 id="wd-kdk-h">Karneval der Kulturen</h3>
+<p class="wd-meta" data-i18n="wk-kdk-meta">Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlín · 24 may 2026</p>
+<p data-i18n="wk-kdk-p1">El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo Music, y desfilamos como Comparsa No. 43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.</p>
+<p data-i18n="wk-kdk-p2">El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.</p>
+<h4>Memorias Danza Teatro</h4>
+<p data-i18n="wk-kdk-p3">La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa' apoyar su trabajo.</p>
+</div>
+</div>
 </dialog>
 <dialog aria-labelledby="wd-tonada-h" class="wd" id="wd-tonada">
 <button class="wd-x" data-wd-close="" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -499,6 +526,7 @@ const T={
     'wk-contextos-p3':'The project was selected for the Goethe-Institut International Co-production Fund (2024, round 14). It began with a remote research phase, followed by residencies in Cartagena and Berlin, and was presented at ACUD Theater on 4, 5 and 6 September 2025 as part of Plataforma Berlin Festival. The run sold out.',
     'wk-contextos-credit':'Photos: Alfredo Marimon, Tere Gaviria and David Bucheli (photo documentation).',
     'wk-link-acud':'ACUD Theater programme (German)','wk-link-goethe':'Goethe-Institut project page (German)','wk-link-eu':'El Universal article (Spanish)',
+    'wk-kdk-tag':'Carnival · 2026','wk-kdk-sum':'We took bullerengue to the streets of Berlin with Canoafolk and Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlin · 24 May 2026','wk-kdk-p1':'On 24 May we took bullerengue to the streets at Berlin\'s Karneval der Kulturen. It was a collaboration between Canoafolk, Memorias Danza Teatro and Palo Santo Music, and we paraded as Comparsa No. 43, starting from Frankfurter Allee / Proskauer Straße at 3 pm.','wk-kdk-p2':'Bullerengue is an Afro-Colombian rhythm from the Caribbean coast and the Urabá region. It was born from the resistance and collective memory of the descendants of the cimarrones, and it has been passed down from generation to generation, above all by women: call and response, powerful drums and a circle dance that stays close to the ground. We wanted to bring that feeling of community and kinship to the carnival, lived through dance, song and music, here in Berlin\'s Latin diaspora.','wk-kdk-p3':'The idea behind the collaboration was to give visibility to Memorias Danza Teatro, a foundation from Cartagena that has worked with art, culture and Afro-Colombian dance for more than ten years and is now setting up a home for its community. Its director, Alex May, joined us as a special guest, and in May we held workshops in Berlin, open to everyone and by donation, to support their work.',
     'wk-tonada-tag':'Concert · 2026','wk-tonada-sum':'Palo Santo brought Tonada to Berlin for a night of bullerengue.','wk-tonada-meta':'Panke Culture, Berlin · 6 Sep 2026',
     'wk-tonada-p1':'Palo Santo brought Tonada to Berlin for a night of bullerengue at Panke Culture, together with Calentura Berlin and Somos Somos Somos.',
     'cta-tag':'Book Palo Santo','cta-title':'Book Palo Santo','cta-sub':'Available for festivals, clubs, cultural events and private bookings across Europe.','cta-btn':'Email us',
@@ -515,6 +543,7 @@ const T={
     'wk-contextos-p3':'El proyecto fue seleccionado por el Fondo Internacional de Coproducción del Goethe-Institut (2024, ronda 14). Empezó con una fase de investigación a distancia, seguida de residencias en Cartagena y Berlín, y se presentó en el ACUD Theater el 4, 5 y 6 de septiembre de 2025 dentro del Plataforma Berlin Festival. Las funciones se agotaron.',
     'wk-contextos-credit':'Fotos: Alfredo Marimon, Tere Gaviria y David Bucheli (documentación fotográfica).',
     'wk-link-acud':'Programa del ACUD Theater (alemán)','wk-link-goethe':'Página del proyecto en el Goethe-Institut (alemán)','wk-link-eu':'Artículo de El Universal (español)',
+    'wk-kdk-tag':'Carnaval · 2026','wk-kdk-sum':'Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlín · 24 may 2026','wk-kdk-p1':'El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo Music, y desfilamos como Comparsa No. 43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.','wk-kdk-p2':'El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.','wk-kdk-p3':'La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa\' apoyar su trabajo.',
     'wk-tonada-tag':'Concierto · 2026','wk-tonada-sum':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue.','wk-tonada-meta':'Panke Culture, Berlín · 6 sep 2026',
     'wk-tonada-p1':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue en Panke Culture, junto a Calentura Berlin y Somos Somos Somos.',
     'cta-tag':'Contrata a Palo Santo','cta-title':'Contrata a Palo Santo','cta-sub':'Disponibles para festivales, clubes, eventos culturales y contrataciones privadas en toda Europa.','cta-btn':'Escríbenos',
