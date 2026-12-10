@@ -23,7 +23,7 @@ PAGES = {
         "out": "es/index.html",
         "en_url": BASE,
         "es_url": BASE + "es/",
-        "title": "Palo Santo · Banda del Caribe colombiano en Berlín | Bullerengue · Afrocolombiano · Folclor",
+        "title": "Palo Santo · Banda del Caribe colombiano en Berlín | Bullerengue",
         "description": "Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia.",
         "social": "Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor",
         "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
@@ -97,6 +97,7 @@ def build(name: str, cfg: dict) -> None:
         ('meta[property="og:locale"]', "content", "es_ES"),
         ('meta[property="og:locale:alternate"]', "content", "en_GB"),
         ('link[rel="canonical"]', "href", cfg["es_url"]),
+        ('meta[property="og:url"]', "content", cfg["es_url"]),
     ]:
         tag = soup.select_one(sel)
         if tag:
