@@ -266,8 +266,27 @@
     .wd-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--dk)}
     .wd-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 36px}
     .wd-gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
-    .wd-gal-m{display:block;columns:3;column-gap:10px;padding-bottom:36px}
+    .wd-gal-m{display:block;columns:3;column-gap:10px}
     .wd-gal-m img{aspect-ratio:auto;margin-bottom:10px;break-inside:avoid}
+    .wd-galh{padding:8px 36px 16px;font-size:1.05rem;font-weight:600;letter-spacing:.02em}
+    .wd-gal img{cursor:zoom-in}
+    #glb{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,5,6,.985);color:var(--w);overflow:hidden;overscroll-behavior:contain}
+    #glb::backdrop{background:transparent}
+    #glb[open]{animation:glbIn .28s cubic-bezier(.23,1,.32,1)}
+    @keyframes glbIn{from{opacity:0}to{opacity:1}}
+    #glb .glb-stage{position:absolute;inset:56px 72px 64px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+    #glb .glb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none;transition:opacity .22s cubic-bezier(.23,1,.32,1),transform .22s cubic-bezier(.23,1,.32,1)}
+    #glb .glb-img.out{opacity:0;transform:scale(.98)}
+    #glb button{position:absolute;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(10,8,9,.6);border:1px solid var(--bp);border-radius:999px;color:var(--w);cursor:pointer;transition:background .2s,border-color .2s,transform .16s ease-out}
+    #glb button:active{transform:scale(.95)}
+    #glb button:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+    #glb .glb-x{top:12px;right:12px}
+    #glb .glb-prev{left:14px;top:50%;margin-top:-24px}
+    #glb .glb-next{right:14px;top:50%;margin-top:-24px}
+    #glb .glb-bar{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:.8rem;letter-spacing:.08em;color:rgba(245,242,240,.7)}
+    @media(hover:hover){#glb button:hover{background:rgba(165,95,245,.15);border-color:var(--p)}}
+    @media(max-width:640px){#glb .glb-stage{inset:64px 8px 56px}#glb .glb-prev,#glb .glb-next{top:auto;bottom:8px;margin:0}#glb .glb-bar{bottom:22px}}
+    @media(prefers-reduced-motion:reduce){#glb[open]{animation:none}#glb .glb-img{transition:none}}
     .wd-credit{padding:14px 36px 32px;font-size:.8rem;letter-spacing:.04em;color:rgba(245,242,240,.7)}
     .wd-x{position:sticky;top:12px;margin:12px 12px -56px auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(10,8,9,.7);border:1px solid var(--bp);border-radius:999px;color:var(--w);cursor:pointer;z-index:2}
     .wd-x:focus-visible,.wd-links a:focus-visible{outline:2px solid var(--p);outline-offset:3px}
@@ -286,6 +305,7 @@
       .wd-gal-m img{margin-bottom:8px}
       .wd-video{padding:0 22px 20px}
       .wd-credit{padding:12px 22px 28px}
+      .wd-galh{padding:8px 22px 12px}
     }
 
     #work .csec{max-width:1200px}
@@ -460,31 +480,33 @@
 <p data-i18n="wk-kdk-p3">La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa' apoyar su trabajo.</p>
 </div>
 </div>
+<h4 class="wd-galh">Alborada Bullerenguera · Karneval der Kulturen 2026</h4>
 <div class="wd-gal wd-gal-m">
 <img alt="The whole Comparsa No. 43 together on Frankfurter Allee" height="940" loading="lazy" src="../assets/WfogeTJbmbyOEQWtBKNysZbC.webp" width="1080"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 1" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-01.webp" width="667"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 2" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-02.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 3" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-03.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 4" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-04.webp" width="667"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 5" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-05.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 6" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-06.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 7" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-07.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 8" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-08.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 9" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-09.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 10" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-10.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 11" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-11.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 12" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-12.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 13" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-13.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 14" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-14.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 15" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-15.webp" width="667"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 16" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-16.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 17" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-17.webp" width="667"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 18" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-18.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 19" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-19.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 20" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-20.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 21" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-21.webp" width="1000"/>
-<img alt="Comparsa No. 43 at the Karneval der Kulturen parade, Berlin 2026, photo 22" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-22.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 1" data-full="../assets/kdk-parade-01-lg.webp" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-01.webp" width="667"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 2" data-full="../assets/kdk-parade-02-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-02.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 3" data-full="../assets/kdk-parade-03-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-03.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 4" data-full="../assets/kdk-parade-04-lg.webp" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-04.webp" width="667"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 5" data-full="../assets/kdk-parade-05-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-05.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 6" data-full="../assets/kdk-parade-06-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-06.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 7" data-full="../assets/kdk-parade-07-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-07.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 8" data-full="../assets/kdk-parade-08-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-08.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 9" data-full="../assets/kdk-parade-09-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-09.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 10" data-full="../assets/kdk-parade-10-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-10.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 11" data-full="../assets/kdk-parade-11-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-11.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 12" data-full="../assets/kdk-parade-12-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-12.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 13" data-full="../assets/kdk-parade-13-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-13.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 14" data-full="../assets/kdk-parade-14-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-14.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 15" data-full="../assets/kdk-parade-15-lg.webp" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-15.webp" width="667"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 16" data-full="../assets/kdk-parade-16-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-16.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 17" data-full="../assets/kdk-parade-17-lg.webp" decoding="async" height="1000" loading="lazy" src="../assets/kdk-parade-17.webp" width="667"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 18" data-full="../assets/kdk-parade-18-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-18.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 19" data-full="../assets/kdk-parade-19-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-19.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 20" data-full="../assets/kdk-parade-20-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-20.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 21" data-full="../assets/kdk-parade-21-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-21.webp" width="1000"/>
+<img alt="Alborada Bullerenguera: Comparsa No. 43 dancing bullerengue at Karneval der Kulturen Berlin 2026, photo 22" data-full="../assets/kdk-parade-22-lg.webp" decoding="async" height="668" loading="lazy" src="../assets/kdk-parade-22.webp" width="1000"/>
 </div>
+<p class="wd-credit" data-i18n="wk-kdk-credit">Fotos: Nelson Suarez Photography</p>
 </dialog>
 <dialog aria-labelledby="wd-tonada-h" class="wd" id="wd-tonada">
 <button class="wd-x" data-wd-close="" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -499,6 +521,13 @@
 <p data-i18n="wk-tonada-p1">Palo Santo trajo a Tonada a Berlín para una noche de bullerengue en Panke Culture, junto a Calentura Berlin y Somos Somos Somos.</p>
 </div>
 </div>
+</dialog>
+<dialog aria-label="Photo gallery" id="glb">
+<div class="glb-stage"><img alt="" class="glb-img"/></div>
+<button class="glb-x" data-glb="x" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button class="glb-prev" data-glb="-1" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="glb-next" data-glb="1" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M9 6l6 6-6 6"></path></svg></button>
+<p class="glb-bar"></p>
 </dialog>
 <!-- ── CTA ── -->
 <section id="cta">
@@ -542,6 +571,38 @@
   })();
 </script>
 <script>
+  // ── Gallery lightbox ──
+  (function(){
+    const g=document.getElementById('glb'),img=g.querySelector('.glb-img'),bar=g.querySelector('.glb-bar');
+    const es=document.documentElement.lang==='es';
+    const lab={x:es?'Cerrar':'Close','-1':es?'Anterior':'Previous','1':es?'Siguiente':'Next'};
+    g.querySelectorAll('[data-glb]').forEach(b=>b.setAttribute('aria-label',lab[b.dataset.glb]));
+    let set=[],i=0,credit='';
+    function show(n,anim){
+      i=(n+set.length)%set.length;const s=set[i];
+      const go=()=>{img.src=s.dataset.full||s.currentSrc||s.src;img.alt=s.alt;bar.textContent=(i+1)+' / '+set.length+(credit?' · '+credit:'');img.classList.remove('out');};
+      if(anim){img.classList.add('out');setTimeout(go,140);}else go();
+      [set[(i+1)%set.length],set[(i-1+set.length)%set.length]].forEach(p=>{const x=new Image();x.src=p.dataset.full||p.currentSrc||p.src;});
+    }
+    document.querySelectorAll('.wd-gal').forEach(gal=>{
+      const imgs=[...gal.querySelectorAll('img')];
+      const c=gal.parentElement.querySelector('.wd-credit');
+      imgs.forEach((el,n)=>{el.tabIndex=0;el.setAttribute('role','button');
+        const open=()=>{set=imgs;credit=c?c.textContent:'';show(n,false);g.showModal();};
+        el.addEventListener('click',open);
+        el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+      });
+    });
+    g.addEventListener('click',e=>{if(Date.now()-sw<350)return;const b=e.target.closest('[data-glb]');
+      if(b){b.dataset.glb==='x'?g.close():show(i+ +b.dataset.glb,true);return;}
+      if(e.target===g||e.target.classList.contains('glb-stage'))g.close();});
+    g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1,true);else if(e.key==='ArrowLeft')show(i-1,true);});
+    let x0=null,sw=0;
+    g.addEventListener('pointerdown',e=>{x0=e.clientX;});
+    g.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50){sw=Date.now();show(i+(dx<0?1:-1),true);}});
+  })();
+</script>
+<script>
 // ── i18n ──
 const T={
   en:{
@@ -555,7 +616,7 @@ const T={
     'wk-contextos-p3':'The project was selected for the Goethe-Institut International Co-production Fund (2024, round 14). It began with a remote research phase, followed by residencies in Cartagena and Berlin, and was presented at ACUD Theater on 4, 5 and 6 September 2025 as part of Plataforma Berlin Festival. The run sold out.',
     'wk-contextos-credit':'Photos: Alfredo Marimon, Tere Gaviria and David Bucheli (photo documentation).',
     'wk-link-acud':'ACUD Theater programme (German)','wk-link-goethe':'Goethe-Institut project page (German)','wk-link-eu':'El Universal article (Spanish)',
-    'wk-kdk-tag':'Carnival · 2026','wk-kdk-sum':'We took bullerengue to the streets of Berlin with Canoafolk and Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlin · 24 May 2026','wk-kdk-p1':'On 24 May we took bullerengue to the streets at Berlin\'s Karneval der Kulturen. It was a collaboration between Canoafolk, Memorias Danza Teatro and Palo Santo Music, and we paraded as Comparsa No. 43, starting from Frankfurter Allee / Proskauer Straße at 3 pm.','wk-kdk-p2':'Bullerengue is an Afro-Colombian rhythm from the Caribbean coast and the Urabá region. It was born from the resistance and collective memory of the descendants of the cimarrones, and it has been passed down from generation to generation, above all by women: call and response, powerful drums and a circle dance that stays close to the ground. We wanted to bring that feeling of community and kinship to the carnival, lived through dance, song and music, here in Berlin\'s Latin diaspora.','wk-kdk-p3':'The idea behind the collaboration was to give visibility to Memorias Danza Teatro, a foundation from Cartagena that has worked with art, culture and Afro-Colombian dance for more than ten years and is now setting up a home for its community. Its director, Alex May, joined us as a special guest, and in May we held workshops in Berlin, open to everyone and by donation, to support their work.',
+    'wk-kdk-tag':'Carnival · 2026','wk-kdk-sum':'We took bullerengue to the streets of Berlin with Canoafolk and Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlin · 24 May 2026','wk-kdk-p1':'On 24 May we took bullerengue to the streets at Berlin\'s Karneval der Kulturen. It was a collaboration between Canoafolk, Memorias Danza Teatro and Palo Santo Music, and we paraded as Comparsa No. 43, starting from Frankfurter Allee / Proskauer Straße at 3 pm.','wk-kdk-p2':'Bullerengue is an Afro-Colombian rhythm from the Caribbean coast and the Urabá region. It was born from the resistance and collective memory of the descendants of the cimarrones, and it has been passed down from generation to generation, above all by women: call and response, powerful drums and a circle dance that stays close to the ground. We wanted to bring that feeling of community and kinship to the carnival, lived through dance, song and music, here in Berlin\'s Latin diaspora.','wk-kdk-credit':'Photos: Nelson Suarez Photography','wk-kdk-p3':'The idea behind the collaboration was to give visibility to Memorias Danza Teatro, a foundation from Cartagena that has worked with art, culture and Afro-Colombian dance for more than ten years and is now setting up a home for its community. Its director, Alex May, joined us as a special guest, and in May we held workshops in Berlin, open to everyone and by donation, to support their work.',
     'wk-tonada-tag':'Concert · 2026','wk-tonada-sum':'Palo Santo brought Tonada to Berlin for a night of bullerengue.','wk-tonada-meta':'Panke Culture, Berlin · 6 Sep 2026',
     'wk-tonada-p1':'Palo Santo brought Tonada to Berlin for a night of bullerengue at Panke Culture, together with Calentura Berlin and Somos Somos Somos.',
     'cta-tag':'Book Palo Santo','cta-title':'Book Palo Santo','cta-sub':'Available for festivals, clubs, cultural events and private bookings across Europe.','cta-btn':'Email us',
@@ -572,7 +633,7 @@ const T={
     'wk-contextos-p3':'El proyecto fue seleccionado por el Fondo Internacional de Coproducción del Goethe-Institut (2024, ronda 14). Empezó con una fase de investigación a distancia, seguida de residencias en Cartagena y Berlín, y se presentó en el ACUD Theater el 4, 5 y 6 de septiembre de 2025 dentro del Plataforma Berlin Festival. Las funciones se agotaron.',
     'wk-contextos-credit':'Fotos: Alfredo Marimon, Tere Gaviria y David Bucheli (documentación fotográfica).',
     'wk-link-acud':'Programa del ACUD Theater (alemán)','wk-link-goethe':'Página del proyecto en el Goethe-Institut (alemán)','wk-link-eu':'Artículo de El Universal (español)',
-    'wk-kdk-tag':'Carnaval · 2026','wk-kdk-sum':'Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlín · 24 may 2026','wk-kdk-p1':'El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo Music, y desfilamos como Comparsa No. 43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.','wk-kdk-p2':'El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.','wk-kdk-p3':'La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa\' apoyar su trabajo.',
+    'wk-kdk-tag':'Carnaval · 2026','wk-kdk-sum':'Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlín · 24 may 2026','wk-kdk-p1':'El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo Music, y desfilamos como Comparsa No. 43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.','wk-kdk-p2':'El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.','wk-kdk-credit':'Fotos: Nelson Suarez Photography','wk-kdk-p3':'La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa\' apoyar su trabajo.',
     'wk-tonada-tag':'Concierto · 2026','wk-tonada-sum':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue.','wk-tonada-meta':'Panke Culture, Berlín · 6 sep 2026',
     'wk-tonada-p1':'Palo Santo trajo a Tonada a Berlín para una noche de bullerengue en Panke Culture, junto a Calentura Berlin y Somos Somos Somos.',
     'cta-tag':'Contrata a Palo Santo','cta-title':'Contrata a Palo Santo','cta-sub':'Disponibles para festivales, clubes, eventos culturales y contrataciones privadas en toda Europa.','cta-btn':'Escríbenos',
