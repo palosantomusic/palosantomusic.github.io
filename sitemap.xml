@@ -42,4 +42,32 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work.html"/>
   </url>
+  <url>
+    <loc>https://palosantomusic.de/work/contextos/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/contextos/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/es/work/contextos/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/contextos/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/work/karneval-der-kulturen-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/es/work/karneval-der-kulturen-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+  </url>
 </urlset>
