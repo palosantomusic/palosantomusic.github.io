@@ -34,9 +34,9 @@ PAGES = {
         "en_url": BASE + "work.html",
         "es_url": BASE + "es/work.html",
         "title": "Trabajo: danza teatro, conciertos y proyectos culturales | Palo Santo",
-        "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Noche de Tonada y más.",
+        "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen y más.",
         "social": "Palo Santo es una banda afrocolombiana en Berlín que también crea espacios para la música, el baile y la cultura.",
-        "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Noche de Tonada, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
+        "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Karneval der Kulturen, Alborada Bullerenguera, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
         "group": "Banda del Caribe colombiano con sede en Berlín que también facilita espacios para la música, el baile y la cultura.",
     },
     "our-rhythms.html": {
