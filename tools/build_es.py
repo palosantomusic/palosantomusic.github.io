@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the Spanish pages (es/index.html, es/our-rhythms.html) from the English ones.
+"""Build the Spanish (/es/) and German (/de/) pages from the English ones.
 
 The English pages are the source of truth. Every element with a data-i18n key gets its
-Spanish text from the `es:{...}` dictionary in that page's script, so Google can index real
-Spanish HTML instead of text swapped in by JavaScript.
+text from the `es:{...}` or `de:{...}` dictionary in that page's script, so Google can
+index real HTML in each language instead of text swapped in by JavaScript.
 
-Run after any change to index.html or our-rhythms.html:
+Run after any change to an English page:
 
     python3 tools/build_es.py
 """
@@ -17,73 +17,117 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://palosantomusic.de/"
+LANGS = ("es", "de")
+LOCALE = {"en": "en_GB", "es": "es_ES", "de": "de_DE"}
 
 PAGES = {
     "index.html": {
-        "out": "es/index.html",
-        "en_url": BASE,
-        "es_url": BASE + "es/",
-        "title": "Palo Santo · Banda del Caribe colombiano en Berlín | Bullerengue",
-        "description": "Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia.",
-        "social": "Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor",
-        "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
-        "group": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
+        "es": {
+            "title": "Palo Santo · Banda del Caribe colombiano en Berlín | Bullerengue",
+            "description": "Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia.",
+            "social": "Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor",
+            "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
+            "group": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
+        },
+        "de": {
+            "title": "Palo Santo · Band der kolumbianischen Karibik in Berlin | Bullerengue",
+            "description": "Palo Santo ist eine Band der kolumbianischen Karibik in Berlin. Sie spielt Bullerengue, Cumbia und afrokolumbianische Folklore: Puya, Mapalé und die Rhythmen der kolumbianischen Karibikküste.",
+            "social": "Band der kolumbianischen Karibik in Berlin · Bullerengue · Afrokolumbianisch · Folklore",
+            "keywords": "Palo Santo, kolumbianische Band Berlin, Band kolumbianische Karibik, Bullerengue, afrokolumbianisch, Folklore, kolumbianische Folklore, Cumbia, Puya, Mapalé, kolumbianische Musik, Berlin, Latin Band Berlin",
+            "group": "Band der kolumbianischen Karibik aus Berlin, die Bullerengue, Cumbia, Puya, Mapalé und afrokolumbianische Folklore spielt.",
+        },
     },
     "work.html": {
-        "out": "es/work.html",
-        "en_url": BASE + "work.html",
-        "es_url": BASE + "es/work.html",
-        "title": "Proyectos: danza teatro, carnaval y colaboraciones culturales | Palo Santo",
-        "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen y más.",
-        "social": "Palo Santo es una banda afrocolombiana en Berlín que también crea espacios para la música, el baile y la cultura.",
-        "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Karneval der Kulturen, Alborada Bullerenguera, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
-        "group": "Banda del Caribe colombiano con sede en Berlín que también facilita espacios para la música, el baile y la cultura.",
+        "es": {
+            "title": "Proyectos: danza teatro, carnaval y colaboraciones culturales | Palo Santo",
+            "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen y más.",
+            "social": "Palo Santo es una banda afrocolombiana en Berlín que también crea espacios para la música, el baile y la cultura.",
+            "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Karneval der Kulturen, Alborada Bullerenguera, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
+            "group": "Banda del Caribe colombiano con sede en Berlín que también facilita espacios para la música, el baile y la cultura.",
+        },
+        "de": {
+            "title": "Projekte: Tanztheater, Karneval und kulturelle Kooperationen | Palo Santo",
+            "description": "Palo Santo ist eine afrokolumbianische Band in Berlin, die auch Räume für Musik, Tanz und Kultur schafft. Contextos, Karneval der Kulturen und mehr.",
+            "social": "Palo Santo ist eine afrokolumbianische Band in Berlin, die auch Räume für Musik, Tanz und Kultur schafft.",
+            "keywords": "Palo Santo, afrokolumbianische Band Berlin, Contextos, Karneval der Kulturen, Alborada Bullerenguera, Tanztheater Berlin, Kulturprojekte Berlin, Bullerengue Berlin, kolumbianische Musik Berlin",
+            "group": "Band der kolumbianischen Karibik aus Berlin, die auch Räume für Musik, Tanz und Kultur schafft.",
+        },
     },
     "our-rhythms.html": {
-        "out": "es/our-rhythms.html",
-        "en_url": BASE + "our-rhythms.html",
-        "es_url": BASE + "es/our-rhythms.html",
-        "title": "Cumbia y bullerengue explicados: ritmos afrocolombianos | Palo Santo",
-        "description": "¿Qué es el bullerengue? ¿Cuáles son sus tres aires? Una guía de la cumbia y el bullerengue, los ritmos afrocolombianos detrás del sonido de Palo Santo.",
-        "social": "¿Qué es el bullerengue? Una guía de la cumbia y el bullerengue, los ritmos afrocolombianos de Palo Santo.",
-        "keywords": "bullerengue, bullerengue Berlín, qué es el bullerengue, cumbia colombiana, origen de la cumbia, banda afrocolombiana Berlín, folclor colombiano, mapalé, puya, Palo Santo, banda colombiana Berlín, música del Caribe",
-        "group": "Banda colombiana con sede en Berlín que toca cumbia, bullerengue, puya, mapalé y otros ritmos afrocolombianos de la costa Caribe.",
+        "es": {
+            "title": "Cumbia y bullerengue explicados: ritmos afrocolombianos | Palo Santo",
+            "description": "¿Qué es el bullerengue? ¿Cuáles son sus tres aires? Una guía de la cumbia y el bullerengue, los ritmos afrocolombianos detrás del sonido de Palo Santo.",
+            "social": "¿Qué es el bullerengue? Una guía de la cumbia y el bullerengue, los ritmos afrocolombianos de Palo Santo.",
+            "keywords": "bullerengue, bullerengue Berlín, qué es el bullerengue, cumbia colombiana, origen de la cumbia, banda afrocolombiana Berlín, folclor colombiano, mapalé, puya, Palo Santo, banda colombiana Berlín, música del Caribe",
+            "group": "Banda colombiana con sede en Berlín que toca cumbia, bullerengue, puya, mapalé y otros ritmos afrocolombianos de la costa Caribe.",
+        },
+        "de": {
+            "title": "Cumbia und Bullerengue erklärt: afrokolumbianische Rhythmen | Palo Santo",
+            "description": "Was ist Bullerengue? Welche drei Aires gibt es? Ein Leitfaden zu Cumbia und Bullerengue, den afrokolumbianischen Rhythmen hinter dem Sound von Palo Santo.",
+            "social": "Was ist Bullerengue? Ein Leitfaden zu Cumbia und Bullerengue, den afrokolumbianischen Rhythmen von Palo Santo.",
+            "keywords": "Bullerengue, Bullerengue Berlin, was ist Bullerengue, kolumbianische Cumbia, Ursprung der Cumbia, afrokolumbianische Band Berlin, kolumbianische Folklore, Mapalé, Puya, Palo Santo, kolumbianische Band Berlin, karibische Musik",
+            "group": "Kolumbianische Band aus Berlin, die Cumbia, Bullerengue, Puya, Mapalé und weitere afrokolumbianische Rhythmen der Karibikküste spielt.",
+        },
     },
     "work/contextos/index.html": {
-        "out": "es/work/contextos/index.html",
-        "en_url": BASE + "work/contextos/",
-        "es_url": BASE + "es/work/contextos/",
-        "title": "Contextos: danza teatro y bullerengue en vivo | Palo Santo",
-        "description": "Contextos, un intercambio de danza teatro entre Memorias Danza Teatro (Cartagena) y Schw3rpunkt Kollektiv (Berlín), con bullerengue en vivo de Palo Santo. ACUD Theater, sep 2025.",
-        "social": "Un intercambio de danza teatro entre Cartagena y Berlín, con bullerengue en vivo de Palo Santo.",
-        "keywords": "Contextos, Memorias Danza Teatro, Schw3rpunkt Kollektiv, ACUD Theater, danza teatro Berlín, bullerengue, bailes cantados, Palo Santo, Goethe-Institut",
-        "event": "Un intercambio de danza teatro entre Memorias Danza Teatro (Cartagena) y Schw3rpunkt Kollektiv (Berlín), con raíces en los bailes cantados del Caribe afrocolombiano y bullerengue en vivo de Palo Santo.",
+        "es": {
+            "title": "Contextos: danza teatro y bullerengue en vivo | Palo Santo",
+            "description": "Contextos, un intercambio de danza teatro entre Memorias Danza Teatro (Cartagena) y Schw3rpunkt Kollektiv (Berlín), con bullerengue en vivo de Palo Santo. ACUD Theater, sep 2025.",
+            "social": "Un intercambio de danza teatro entre Cartagena y Berlín, con bullerengue en vivo de Palo Santo.",
+            "keywords": "Contextos, Memorias Danza Teatro, Schw3rpunkt Kollektiv, ACUD Theater, danza teatro Berlín, bullerengue, bailes cantados, Palo Santo, Goethe-Institut",
+            "event": "Un intercambio de danza teatro entre Memorias Danza Teatro (Cartagena) y Schw3rpunkt Kollektiv (Berlín), con raíces en los bailes cantados del Caribe afrocolombiano y bullerengue en vivo de Palo Santo.",
+        },
+        "de": {
+            "title": "Contextos: Tanztheater mit Live-Bullerengue | Palo Santo",
+            "description": "Contextos, ein Tanztheater-Austausch zwischen Memorias Danza Teatro (Cartagena) und dem Schw3rpunkt Kollektiv (Berlin), mit Live-Bullerengue von Palo Santo. ACUD Theater, Sep. 2025.",
+            "social": "Ein Tanztheater-Austausch zwischen Cartagena und Berlin, mit Live-Bullerengue von Palo Santo.",
+            "keywords": "Contextos, Memorias Danza Teatro, Schw3rpunkt Kollektiv, ACUD Theater, Tanztheater Berlin, Bullerengue, Bailes cantados, Palo Santo, Goethe-Institut",
+            "event": "Ein Tanztheater-Austausch zwischen Memorias Danza Teatro (Cartagena) und dem Schw3rpunkt Kollektiv (Berlin), verwurzelt in den Bailes cantados der afrokolumbianischen Karibik, mit Live-Bullerengue von Palo Santo.",
+        },
     },
     "work/karneval-der-kulturen-2026/index.html": {
-        "out": "es/work/karneval-der-kulturen-2026/index.html",
-        "en_url": BASE + "work/karneval-der-kulturen-2026/",
-        "es_url": BASE + "es/work/karneval-der-kulturen-2026/",
-        "title": "Alborada Bullerenguera en el Karneval der Kulturen 2026 | Palo Santo",
-        "description": "Comparsa No. 43: Palo Santo, Canoafolk y Memorias Danza Teatro sacaron el bullerengue a las calles de Berlín en el Karneval der Kulturen 2026. Fotos e historia.",
-        "social": "La Comparsa No. 43 sacó el bullerengue a las calles de Berlín en el Karneval der Kulturen 2026.",
-        "keywords": "Karneval der Kulturen 2026, Alborada Bullerenguera, Comparsa 43, bullerengue Berlín, Canoafolk, Memorias Danza Teatro, Palo Santo, carnaval Berlín, afrocolombiano",
-        "event": "Palo Santo, Canoafolk y Memorias Danza Teatro desfilaron como Comparsa No. 43 en el Karneval der Kulturen de Berlín y sacaron el bullerengue a la calle.",
+        "es": {
+            "title": "Alborada Bullerenguera en el Karneval der Kulturen 2026 | Palo Santo",
+            "description": "Comparsa No. 43: Palo Santo, Canoafolk y Memorias Danza Teatro sacaron el bullerengue a las calles de Berlín en el Karneval der Kulturen 2026. Fotos e historia.",
+            "social": "La Comparsa No. 43 sacó el bullerengue a las calles de Berlín en el Karneval der Kulturen 2026.",
+            "keywords": "Karneval der Kulturen 2026, Alborada Bullerenguera, Comparsa 43, bullerengue Berlín, Canoafolk, Memorias Danza Teatro, Palo Santo, carnaval Berlín, afrocolombiano",
+            "event": "Palo Santo, Canoafolk y Memorias Danza Teatro desfilaron como Comparsa No. 43 en el Karneval der Kulturen de Berlín y sacaron el bullerengue a la calle.",
+        },
+        "de": {
+            "title": "Alborada Bullerenguera beim Karneval der Kulturen 2026 | Palo Santo",
+            "description": "Comparsa Nr. 43: Palo Santo, Canoafolk und Memorias Danza Teatro brachten den Bullerengue beim Karneval der Kulturen 2026 auf die Straßen Berlins. Fotos und Geschichte.",
+            "social": "Die Comparsa Nr. 43 brachte den Bullerengue beim Karneval der Kulturen 2026 auf die Straßen Berlins.",
+            "keywords": "Karneval der Kulturen 2026, Alborada Bullerenguera, Comparsa 43, Bullerengue Berlin, Canoafolk, Memorias Danza Teatro, Palo Santo, Karneval Berlin, afrokolumbianisch",
+            "event": "Palo Santo, Canoafolk und Memorias Danza Teatro zogen als Comparsa Nr. 43 beim Karneval der Kulturen durch Berlin und brachten den Bullerengue auf die Straße.",
+        },
     },
 }
 
 PAIR = re.compile(r"'([\w-]+)'\s*:\s*'((?:\\.|[^'\\])*)'")
 
 
-def es_dict(src: str) -> dict:
-    start = src.index("  es:{")
-    end = src.index("\n};", start)
+def lang_dict(src: str, lang: str) -> dict:
+    start = src.index(f"  {lang}:{{")
+    end = src.index("\n  }", start)
     return {k: v.replace("\\'", "'") for k, v in PAIR.findall(src[start:end])}
 
 
-def to_parent(url: str) -> str:
-    """Relative asset URLs need one more ../ once the page lives under /es/.
+def page_path(name: str) -> str:
+    """index.html -> '', work/contextos/index.html -> 'work/contextos/'."""
+    return name[: -len("index.html")] if name.endswith("index.html") else name
 
-    Page links stay as they are, so they resolve to the Spanish page next door.
+
+def lang_href(name: str, here: str, to: str) -> str:
+    """Relative link from page `name` in language `here` to the same page in `to`."""
+    depth = name.count("/") + (0 if here == "en" else 1)
+    href = "../" * depth + ("" if to == "en" else to + "/") + page_path(name)
+    return href or "./"
+
+
+def to_parent(url: str) -> str:
+    """Relative asset URLs need one more ../ once the page lives under /es/ or /de/.
+
+    Page links stay as they are, so they resolve to the page in the same language.
     """
     if re.match(r"(\.\./)*assets/", url):
         return "../" + url
@@ -94,16 +138,17 @@ def text(html: str) -> str:
     return BeautifulSoup(html, "html.parser").get_text()
 
 
-def build(name: str, cfg: dict) -> None:
+def build(name: str, lang: str, cfg: dict) -> None:
     src = (ROOT / name).read_text(encoding="utf-8")
-    es = es_dict(src)
+    words = lang_dict(src, lang)
     soup = BeautifulSoup(src, "html.parser")
+    url = BASE + lang + "/" + page_path(name)
 
-    soup.html["lang"] = "es"
+    soup.html["lang"] = lang
 
     # Translate every data-i18n element.
     for el in soup.select("[data-i18n]"):
-        val = es.get(el["data-i18n"])
+        val = words.get(el["data-i18n"])
         if val is not None:
             el.clear()
             el.append(BeautifulSoup(val, "html.parser"))
@@ -117,10 +162,10 @@ def build(name: str, cfg: dict) -> None:
         ('meta[name="twitter:title"]', "content", cfg["title"]),
         ('meta[property="og:description"]', "content", cfg["social"]),
         ('meta[name="twitter:description"]', "content", cfg["social"]),
-        ('meta[property="og:locale"]', "content", "es_ES"),
-        ('meta[property="og:locale:alternate"]', "content", "en_GB"),
-        ('link[rel="canonical"]', "href", cfg["es_url"]),
-        ('meta[property="og:url"]', "content", cfg["es_url"]),
+        ('meta[property="og:locale"]', "content", LOCALE[lang]),
+        ('meta[property="og:locale:alternate"]', "content", LOCALE["en"]),
+        ('link[rel="canonical"]', "href", url),
+        ('meta[property="og:url"]', "content", url),
     ]:
         tag = soup.select_one(sel)
         if tag:
@@ -134,30 +179,30 @@ def build(name: str, cfg: dict) -> None:
     for style in soup.find_all("style"):
         style.string = re.sub(r"url\('((?:\.\./)*)assets/", r"url('../\1assets/", style.string)
 
-    # Language switch points back to English.
-    btn = soup.select_one("#lang-btn")
-    up = "../" * (name.count("/") + 1)
-    btn["href"] = up + (name[: -len("index.html")] if name.endswith("index.html") else name)
-    btn["hreflang"] = "en"
-    btn["lang"] = "en"
-    btn["aria-label"] = "View in English"
-    btn.string = "EN"
+    # Language switch: same page in every language, current one marked.
+    for a in soup.select("#lang-sw a"):
+        to = a["hreflang"]
+        a["href"] = lang_href(name, lang, to)
+        if to == lang:
+            a["aria-current"] = "true"
+        elif a.has_attr("aria-current"):
+            del a["aria-current"]
 
-    # Structured data in Spanish.
+    # Structured data in this language.
     for script in soup.find_all("script", type="application/ld+json"):
         data = json.loads(script.string)
         if data.get("@type") == "Event" and "event" in cfg:
             data["description"] = cfg["event"]
-        if data.get("@type") == "MusicGroup":
+        if data.get("@type") == "MusicGroup" and "group" in cfg:
             data["description"] = cfg["group"]
         if data.get("@type") == "FAQPage":
             for i, item in enumerate(data["mainEntity"], start=1):
-                if f"faq{i}-q" in es:
-                    item["name"] = text(es[f"faq{i}-q"])
-                    item["acceptedAnswer"]["text"] = text(es[f"faq{i}-a"])
+                if f"faq{i}-q" in words:
+                    item["name"] = text(words[f"faq{i}-q"])
+                    item["acceptedAnswer"]["text"] = text(words[f"faq{i}-a"])
         script.string = "\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
-    out = ROOT / cfg["out"]
+    out = ROOT / lang / name
     out.parent.mkdir(parents=True, exist_ok=True)
     html = str(soup)
     html = html.replace(
@@ -166,9 +211,10 @@ def build(name: str, cfg: dict) -> None:
         1,
     )
     out.write_text(html, encoding="utf-8")
-    print("wrote", cfg["out"], f"({len(es)} strings)")
+    print("wrote", f"{lang}/{name}", f"({len(words)} strings)")
 
 
 if __name__ == "__main__":
-    for name, cfg in PAGES.items():
-        build(name, cfg)
+    for name, cfgs in PAGES.items():
+        for lang in LANGS:
+            build(name, lang, cfgs[lang])

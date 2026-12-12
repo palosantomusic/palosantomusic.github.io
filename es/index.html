@@ -12,6 +12,7 @@
 <link href="https://palosantomusic.de/es/" rel="canonical"/>
 <link href="https://palosantomusic.de/" hreflang="en" rel="alternate"/>
 <link href="https://palosantomusic.de/es/" hreflang="es" rel="alternate"/>
+<link href="https://palosantomusic.de/de/" hreflang="de" rel="alternate"/>
 <link href="https://palosantomusic.de/" hreflang="x-default" rel="alternate"/>
 <meta content="es_ES" property="og:locale"/>
 <meta content="en_GB" property="og:locale:alternate"/>
@@ -72,7 +73,10 @@
     #topbar-nav{display:flex;gap:22px;align-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
     #topbar.scrolled #topbar-nav{opacity:1;pointer-events:auto}
     #topbar-nav a{color:#f5f0eb;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.75;transition:opacity .2s}
-    #lang-btn{background:none;border:1px solid rgba(245,240,235,.25);color:#f5f0eb;font-family:'SUSE',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;padding:3px 10px;border-radius:999px;cursor:pointer;transition:border-color .2s,opacity .2s;opacity:.75;line-height:1;vertical-align:middle}
+    #lang-sw{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(245,240,235,.25);border-radius:999px;vertical-align:middle;line-height:1}
+    #lang-sw a{color:#f5f0eb;opacity:.7;text-decoration:none;font-family:'SUSE',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:3px 8px;border-radius:999px;transition:background-color .2s,color .2s,opacity .2s}
+    #lang-sw a[aria-current]{background:#f5f0eb;color:#0a0809;opacity:1}
+    #lang-sw a:focus-visible{outline:2px solid #f5f0eb;outline-offset:2px}
     /* ── HERO ── */    #hero{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#0a0809;z-index:1}
     /* Video: full screen, behind everything */
     .hvid{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
@@ -369,8 +373,8 @@
     @media (hover:none){#cthumb-preview{display:none}}
     /* ── Motion: press feedback + mobile menu drop-down ── */
     :root{--ease-out:cubic-bezier(.23,1,.32,1)}
-    .btn,.bsub,.soc,.cmore-btn,#lang-btn,.faq-q,#menu-btn{transition:background-color .3s,color .3s,border-color .3s,opacity .2s,transform .16s ease-out}
-    .btn:active,.bsub:active,.soc:active,.cmore-btn:active,#lang-btn:active,#menu-btn:active{transform:scale(.97)}
+    .btn,.bsub,.soc,.cmore-btn,.faq-q,#menu-btn{transition:background-color .3s,color .3s,border-color .3s,opacity .2s,transform .16s ease-out}
+    .btn:active,.bsub:active,.soc:active,.cmore-btn:active,#lang-sw a:active,#menu-btn:active{transform:scale(.97)}
     .faq-q:active{transform:scale(.99)}
     /* ── Review fixes: faster entrances, safe areas ── */
     .rv{transform:translateY(12px);transition:opacity .45s var(--ease-out,ease-out),transform .45s var(--ease-out,ease-out)}
@@ -394,7 +398,6 @@
     .marquee-wrap.paused #marquee-toggle .i-pause{display:none}
     @media(hover:hover){#marquee-toggle:hover{background:rgba(165,95,245,.45)}}
     @media (prefers-reduced-motion: reduce){#marquee-toggle{display:none}}
-    a#lang-btn{text-decoration:none;display:inline-flex;align-items:center}
     /* ── De-slop: plain section titles, left-aligned text, calmer tracking ── */
     .sr{display:none}
     .cvenue{letter-spacing:.01em}
@@ -427,7 +430,7 @@
     }
     @media(hover:hover){
       #topbar-nav a:hover{opacity:1}
-      #lang-btn:hover{opacity:1;border-color:rgba(245,240,235,.6)}
+      #lang-sw a:not([aria-current]):hover{opacity:1}
       .btn-p:hover{background:transparent;color:var(--p)}
       .btn-o:hover{border-color:var(--r);color:var(--r)}
       .epl:hover{background:transparent;color:var(--p)}
@@ -489,7 +492,7 @@
 <img alt="Palo Santo" height="200" id="topbar-logo" src="../assets/asset-426775c8.jpg" width="200"/>
 </a>
 <div class="tb-right">
-<a aria-label="View in English" href="../" hreflang="en" id="lang-btn" lang="en">EN</a>
+<div aria-label="Language / Idioma / Sprache" id="lang-sw" role="group"><a href="../" hreflang="en" lang="en">EN</a><a aria-current="true" href="../es/" hreflang="es" lang="es">ES</a><a href="../de/" hreflang="de" lang="de">DE</a></div>
 <button aria-controls="topbar-nav" aria-expanded="false" aria-label="Menu" id="menu-btn"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path class="mb-top" d="M4 8h16"></path><path class="mb-bot" d="M4 16h16"></path></svg></button>
 <nav id="topbar-nav">
 <a data-i18n="nav-about" href="#about">Nosotros</a>
@@ -764,8 +767,8 @@
         el.style.display=open?'grid':'none';
         if(open)io.observe(el);
       });
-      const lang=document.documentElement.lang==='es'?'es':'en';
-      cmoreLabel.textContent=open?(lang==='es'?'Ver menos':'Show less'):(lang==='es'?'Ver más':'Show more');
+      const CL={en:['Show less','Show more'],es:['Ver menos','Ver más'],de:['Weniger anzeigen','Mehr anzeigen']}[document.documentElement.lang]||['Show less','Show more'];
+      cmoreLabel.textContent=open?CL[0]:CL[1];
     });
   }
 
@@ -978,6 +981,29 @@ const T={
     'ep-soon-tag':'Nuevo lanzamiento','ep-listen':'Escuchar','hero-h1':'Palo Santo · Música del Caribe colombiano desde Berlín','concerts-more':'Ver más',
     'concerts-title':'Conciertos Recientes',
     'footer-copy':'© 2026 Palo Santo · Berlín'
+  },
+  de:{
+    'nav-about':'Über uns',
+    'nav-music':'Musik',
+    'nav-press':'Fotos',
+    'nav-concerts':'Konzerte',
+    'nav-work':'Projekte',
+    'nav-rhythms':'Unsere Rhythmen',
+    'nav-contact':'Kontakt',
+    'menu-book':'Band buchen',
+    'hero-listen':'Jetzt hören',
+    'hero-book':'Band buchen',
+    'about-p1':'<strong>PALO SANTO</strong> ist eine Berliner Band mit Wurzeln in der Musik der kolumbianischen Karibikküste. Ihr Full-Band-Format ist ein fortlaufendes Experiment: Es nimmt traditionelle Rhythmen als Fundament und verwandelt sie für internationale Bühnen. Bass, Gitarre und E-Drums geben dem Soundtrack eines kollektiven kulturellen Gedächtnisses neue Klangfarben.',
+    'about-p2':'Doch das Experiment funktioniert nur, weil die Tradition zuerst da war. Palo Santo entstand, als die Musiker traditionelle Rhythmen für Folkloretanzgruppen spielten, und diese Praxis pflegt die Band bis heute in der Zusammenarbeit mit Theater- und Tanzkompanien. Cumbia, Bullerengue und Porro, gespielt, wie es sich gehört, und mit tiefem Respekt vor ihren Wurzeln.',
+    'about-p3':'Deshalb ist die Bandbreite groß: von der kompletten Band bis zum traditionellen Format. Palo Santo passt sich an das an, was jede Bühne verlangt.',
+    'about-tag':'Afrokolumbianische Rhythmen der Karibik',
+    'about-rhythms-link':'Mehr erfahren? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Lies mehr über Cumbia und Bullerengue</a>.',
+    'ep-soon-tag':'Neueste Veröffentlichung',
+    'ep-listen':'Jetzt hören',
+    'hero-h1':'Palo Santo · Musik der kolumbianischen Karibik aus Berlin',
+    'concerts-more':'Mehr anzeigen',
+    'concerts-title':'Letzte Konzerte',
+    'footer-copy':'© 2026 Palo Santo · Berlin'
   }
 };
 function applyLang(lang){
@@ -987,13 +1013,11 @@ function applyLang(lang){
   });
   document.documentElement.lang=lang;
 }
-const PAGE_LANG=document.documentElement.lang==='es'?'es':'en';
+const PAGE_LANG=['es','de'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
 applyLang(PAGE_LANG);
-document.getElementById('lang-btn').addEventListener('click',e=>{
-  const a=e.currentTarget;
-  try{localStorage.setItem('ps-lang',PAGE_LANG==='en'?'es':'en')}catch(_){}
+document.querySelectorAll('#lang-sw a').forEach(a=>a.addEventListener('click',e=>{
   if(location.hash){e.preventDefault();location.href=a.href+location.hash;}
-});
+}));
 </script>
 <script>
   // ── Mobile menu ──
@@ -1013,7 +1037,7 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
 <script>
   // ── Concert flyer viewer (tap / click any flyer; swipe sideways for next, down to close) ──
   (function(){
-    const L={en:{view:'View flyer',close:'Close',prev:'Previous flyer',next:'Next flyer',of:'of'},es:{view:'Ver flyer',close:'Cerrar',prev:'Flyer anterior',next:'Flyer siguiente',of:'de'}};
+    const L={en:{view:'View flyer',close:'Close',prev:'Previous flyer',next:'Next flyer',of:'of'},es:{view:'Ver flyer',close:'Cerrar',prev:'Flyer anterior',next:'Flyer siguiente',of:'de'},de:{view:'Flyer ansehen',close:'Schließen',prev:'Vorheriger Flyer',next:'Nächster Flyer',of:'von'}};
     const t=k=>(L[document.documentElement.lang]||L.en)[k];
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const items=[...document.querySelectorAll('.citem')].map(row=>{
@@ -1105,7 +1129,7 @@ document.getElementById('lang-btn').addEventListener('click',e=>{
   (function(){
     const b=document.getElementById('marquee-toggle'); if(!b) return;
     const w=b.closest('.marquee-wrap');
-    const L={en:['Pause photos','Play photos'],es:['Pausar fotos','Reproducir fotos']};
+    const L={en:['Pause photos','Play photos'],es:['Pausar fotos','Reproducir fotos'],de:['Fotos pausieren','Fotos abspielen']};
     const lab=()=>{const l=L[document.documentElement.lang]||L.en;const p=w.classList.contains('paused');b.setAttribute('aria-label',p?l[1]:l[0]);b.setAttribute('aria-pressed',p)};
     b.addEventListener('click',e=>{e.stopPropagation();w.classList.toggle('paused');lab()});
     new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab();
