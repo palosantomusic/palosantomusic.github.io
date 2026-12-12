@@ -2,72 +2,122 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://palosantomusic.de/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/es/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/de/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/our-rhythms.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/our-rhythms.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/our-rhythms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/our-rhythms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/our-rhythms.html"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/es/our-rhythms.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/our-rhythms.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/our-rhythms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/our-rhythms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/our-rhythms.html"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/de/our-rhythms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/our-rhythms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/our-rhythms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/our-rhythms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/our-rhythms.html"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/work.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work.html"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/es/work.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work.html"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/de/work.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work.html"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/work/contextos/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/contextos/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/contextos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/contextos/"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/es/work/contextos/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/contextos/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/contextos/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/de/work/contextos/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/contextos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/contextos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/contextos/"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/work/karneval-der-kulturen-2026/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/karneval-der-kulturen-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
   </url>
   <url>
     <loc>https://palosantomusic.de/es/work/karneval-der-kulturen-2026/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+  </url>
+  <url>
+    <loc>https://palosantomusic.de/de/work/karneval-der-kulturen-2026/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/karneval-der-kulturen-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
   </url>
 </urlset>

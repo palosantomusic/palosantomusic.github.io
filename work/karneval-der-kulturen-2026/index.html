@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
   <link rel="alternate" hreflang="en" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
   <link rel="alternate" hreflang="es" href="https://palosantomusic.de/es/work/karneval-der-kulturen-2026/"/>
+  <link rel="alternate" hreflang="de" href="https://palosantomusic.de/de/work/karneval-der-kulturen-2026/"/>
   <link rel="alternate" hreflang="x-default" href="https://palosantomusic.de/work/karneval-der-kulturen-2026/"/>
   <meta property="og:locale" content="en_GB"/>
   <meta property="og:locale:alternate" content="es_ES"/>
@@ -85,7 +86,10 @@
     .nav-links{display:flex;gap:22px;align-items:center}
     .nav-links a{font-size:.75rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#f5f0eb;opacity:.75;text-decoration:none;transition:opacity .2s}
     .nav-links a.active{opacity:1;color:var(--p)}
-    #lang-btn{background:none;border:1px solid rgba(245,240,235,.25);color:#f5f0eb;font-family:'SUSE',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;padding:3px 10px;border-radius:999px;cursor:pointer;transition:border-color .2s,opacity .2s;opacity:.75;line-height:1;vertical-align:middle}
+    #lang-sw{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(245,240,235,.25);border-radius:999px;vertical-align:middle;line-height:1}
+    #lang-sw a{color:#f5f0eb;opacity:.7;text-decoration:none;font-family:'SUSE',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:3px 8px;border-radius:999px;transition:background-color .2s,color .2s,opacity .2s}
+    #lang-sw a[aria-current]{background:#f5f0eb;color:#0a0809;opacity:1}
+    #lang-sw a:focus-visible{outline:2px solid #f5f0eb;outline-offset:2px}
 
     /* ── BUTTONS ── */
     .btn{font-family:'SUSE',sans-serif;font-weight:600;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;padding:13px 36px;text-decoration:none;border:1.5px solid;border-radius:999px;transition:background-color .3s,color .3s,border-color .3s,transform .3s;cursor:pointer;display:inline-block}
@@ -191,8 +195,8 @@
     }
     /* ── Motion: press feedback + mobile menu drop-down ── */
     :root{--ease-out:cubic-bezier(.23,1,.32,1)}
-    .btn,.bsub,.soc,.cmore-btn,#lang-btn,.faq-q,#menu-btn{transition:background-color .3s,color .3s,border-color .3s,opacity .2s,transform .16s ease-out}
-    .btn:active,.bsub:active,.soc:active,.cmore-btn:active,#lang-btn:active,#menu-btn:active{transform:scale(.97)}
+    .btn,.bsub,.soc,.cmore-btn,.faq-q,#menu-btn{transition:background-color .3s,color .3s,border-color .3s,opacity .2s,transform .16s ease-out}
+    .btn:active,.bsub:active,.soc:active,.cmore-btn:active,#lang-sw a:active,#menu-btn:active{transform:scale(.97)}
     .faq-q:active{transform:scale(.99)}
     /* ── Review fixes: faster entrances, safe areas ── */
     .rv{transform:translateY(12px);transition:opacity .45s var(--ease-out,ease-out),transform .45s var(--ease-out,ease-out)}
@@ -205,7 +209,6 @@
     footer{padding-bottom:max(44px,calc(24px + env(safe-area-inset-bottom)))}
     .aire-num{opacity:.85}
     .voices p{opacity:1;color:rgba(245,242,240,.72)}
-    a#lang-btn{text-decoration:none;display:inline-flex;align-items:center}
     /* ── De-slop: plain section titles, left-aligned text, calmer tracking ── */
     .sr{display:none}
     .cvenue{letter-spacing:.01em}
@@ -240,7 +243,7 @@
     }
     @media(hover:hover){
       .nav-links a:hover{opacity:1}
-      #lang-btn:hover{opacity:1;border-color:rgba(245,240,235,.6)}
+      #lang-sw a:not([aria-current]):hover{opacity:1}
       .btn-p:hover{background:transparent;color:var(--p)}
       .listen:hover{background:rgba(165,95,245,.1);border-color:var(--p)}
       .aire:hover{background:rgba(165,95,245,.04)}
@@ -398,7 +401,7 @@
     <img width="200" height="200" id="topbar-logo" src="../../assets/asset-426775c8.jpg" alt="Palo Santo">
   </a>
   <div class="tb-right">
-    <a id="lang-btn" href="../../es/work/karneval-der-kulturen-2026/" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <div id="lang-sw" role="group" aria-label="Language / Idioma / Sprache"><a href="../../work/karneval-der-kulturen-2026/" hreflang="en" lang="en" aria-current="true">EN</a><a href="../../es/work/karneval-der-kulturen-2026/" hreflang="es" lang="es">ES</a><a href="../../de/work/karneval-der-kulturen-2026/" hreflang="de" lang="de">DE</a></div>
     <button id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="topbar-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="mb-top" d="M4 8h16"/><path class="mb-bot" d="M4 16h16"/></svg></button>
   <nav class="nav-links" id="topbar-nav">
     <a href="../../index.html#about" data-i18n="nav-about">About</a>
@@ -510,8 +513,7 @@
   // ── Gallery lightbox ──
   (function(){
     const g=document.getElementById('glb'),img=g.querySelector('.glb-img'),bar=g.querySelector('.glb-bar');
-    const es=document.documentElement.lang==='es';
-    const lab={x:es?'Cerrar':'Close','-1':es?'Anterior':'Previous','1':es?'Siguiente':'Next'};
+    const lab={en:{x:'Close','-1':'Previous','1':'Next'},es:{x:'Cerrar','-1':'Anterior','1':'Siguiente'},de:{x:'Schließen','-1':'Zurück','1':'Weiter'}}[document.documentElement.lang]||{x:'Close','-1':'Previous','1':'Next'};
     g.querySelectorAll('[data-glb]').forEach(b=>b.setAttribute('aria-label',lab[b.dataset.glb]));
     let set=[],i=0,credit='';
     function show(n,anim){
@@ -572,6 +574,44 @@ const T={
     'art-back':'Todos los proyectos','art-more':'Más proyectos',
     'cta-tag':'Contrata a Palo Santo','cta-title':'Contrata a Palo Santo','cta-sub':'Disponibles para festivales, clubes, eventos culturales y contrataciones privadas en toda Europa.','cta-btn':'Escríbenos',
     'footer-copy':'© 2026 Palo Santo · Berlín'
+  },
+  de:{
+    'nav-about':'Über uns',
+    'nav-music':'Musik',
+    'nav-concerts':'Konzerte',
+    'nav-work':'Projekte',
+    'nav-rhythms':'Unsere Rhythmen',
+    'nav-contact':'Kontakt',
+    'menu-book':'Band buchen',
+    'hero-cta-listen':'Jetzt hören',
+    'hero-cta-book':'Band buchen',
+    'hero-intro':'Palo Santo ist eine Band und zugleich ein kultureller Vermittler. Wenn eine Idee oder ein Projekt mit unserer Musik in Bewegung kommt, unterstützen wir es mit dem, was wir haben: unseren Trommeln, unseren Stimmen, unserem Raum.',
+    'wk-more':'Weiterlesen',
+    'wk-contextos-tag':'Tanztheater · 2025',
+    'wk-contextos-sum':'Livemusik für einen Tanztheater-Austausch zwischen Cartagena und Berlin.',
+    'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlin · 4.–6. Sep. 2025',
+    'wk-contextos-p1':'Contextos ist ein kultureller und künstlerischer Austausch zwischen Memorias Danza Teatro, einer Kompanie aus Cartagena, Kolumbien, und dem Schw3rpunkt Kollektiv aus Berlin. Unter der Leitung der Choreografen Alex May und Gabriel Galíndez Cruz bringen junge Tänzerinnen und Tänzer aus beiden Städten ihren eigenen Kontext und ihre Geschichte in eine Frage ein: Wie prägen die Orte, aus denen wir kommen, die Art, wie wir in unseren Körpern leben? Das Stück verdankt seinen Titel einer gemeinsamen Idee: „Ich bin, weil wir sind“.',
+    'wk-contextos-p2':'Die Arbeit wurzelt in den Bailes cantados, den gesungenen Tänzen der afrokolumbianischen Karibik, die auf der Bühne auf zeitgenössische Bewegung treffen. Palo Santo steuerte Trommeln und Stimmen bei und begleitete die Tänzerinnen und Tänzer live mit Bullerengue. Auf der Bühne standen Diana Cepeda, Benjamin Sarmiento, Federico Hernandez und Marly Herazo, die Musik komponierte Luis David Herrera Jiménez.',
+    'wk-contextos-p2b':'Es war ein Experiment zwischen Livemusik und Bewegung, und beides prägte sich gegenseitig. Die Musik veränderte die Choreografie, so wie die Choreografie veränderte, wie die Trommeln gespielt wurden.',
+    'wk-contextos-p3':'Das Projekt wurde für den Internationalen Koproduktionsfonds des Goethe-Instituts ausgewählt (2024, Runde 14). Es begann mit einer Recherchephase auf Distanz, gefolgt von Residenzen in Cartagena und Berlin, und wurde am 4., 5. und 6. September 2025 im Rahmen des Plataforma Berlin Festivals im ACUD Theater gezeigt. Alle Vorstellungen waren ausverkauft.',
+    'wk-contextos-credit':'Fotos: Alfredo Marimon, Tere Gaviria und David Bucheli (Fotodokumentation).',
+    'wk-link-acud':'Programm des ACUD Theaters',
+    'wk-link-goethe':'Projektseite des Goethe-Instituts',
+    'wk-link-eu':'Artikel in El Universal (Spanisch)',
+    'wk-kdk-tag':'Karneval der Kulturen · 2026',
+    'wk-kdk-sum':'Mit Canoafolk und Memorias Danza Teatro haben wir den Bullerengue auf die Straßen Berlins gebracht.',
+    'wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa Nr. 43 · Berlin · 24. Mai 2026',
+    'wk-kdk-p1':'Am 24. Mai haben wir den Bullerengue beim Karneval der Kulturen in Berlin auf die Straße gebracht. Es war eine Zusammenarbeit von Canoafolk, Memorias Danza Teatro und Palo Santo Music, und wir zogen als Comparsa Nr. 43 los, ab Frankfurter Allee / Proskauer Straße um 15 Uhr.',
+    'wk-kdk-p2':'Bullerengue ist ein afrokolumbianischer Rhythmus von der Karibikküste und aus der Region Urabá. Er entstand aus dem Widerstand und dem kollektiven Gedächtnis der Nachfahren der Cimarrones und wurde von Generation zu Generation weitergegeben, vor allem von Frauen: Ruf und Antwort, kraftvolle Trommeln und ein Kreistanz nah am Boden. Dieses Gefühl von Gemeinschaft und Verbundenheit, gelebt durch Tanz, Gesang und Musik, wollten wir zum Karneval bringen, hier in der lateinamerikanischen Diaspora Berlins.',
+    'wk-kdk-credit':'Fotos: Nelson Suarez Photography',
+    'wk-kdk-p3':'Mit der Zusammenarbeit wollten wir Memorias Danza Teatro sichtbar machen, eine Stiftung aus Cartagena, die seit mehr als zehn Jahren mit Kunst, Kultur und afrokolumbianischem Tanz arbeitet und gerade ein Zuhause für ihre Community aufbaut. Ihr Leiter Alex May war als besonderer Gast dabei, und im Mai gaben wir in Berlin Workshops, offen für alle und auf Spendenbasis, um ihre Arbeit zu unterstützen.',
+    'art-back':'Alle Projekte',
+    'art-more':'Weitere Projekte',
+    'cta-tag':'Palo Santo buchen',
+    'cta-title':'Palo Santo buchen',
+    'cta-sub':'Verfügbar für Festivals, Clubs, Kulturveranstaltungen und private Buchungen in ganz Europa.',
+    'cta-btn':'Schreib uns',
+    'footer-copy':'© 2026 Palo Santo · Berlin'
   }
 };
 function applyLang(lang){
@@ -581,13 +621,11 @@ function applyLang(lang){
   });
   document.documentElement.lang=lang;
 }
-const PAGE_LANG=document.documentElement.lang==='es'?'es':'en';
+const PAGE_LANG=['es','de'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
 applyLang(PAGE_LANG);
-document.getElementById('lang-btn').addEventListener('click',e=>{
-  const a=e.currentTarget;
-  try{localStorage.setItem('ps-lang',PAGE_LANG==='en'?'es':'en')}catch(_){}
+document.querySelectorAll('#lang-sw a').forEach(a=>a.addEventListener('click',e=>{
   if(location.hash){e.preventDefault();location.href=a.href+location.hash;}
-});
+}));
 </script>
 <script>
   // ── Mobile menu ──
