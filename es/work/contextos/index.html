@@ -380,6 +380,7 @@
     .wd-page .wd-img{width:auto;max-width:100%;max-height:72vh;margin:0 auto;box-shadow:none}
     .wd-page .wd-text{width:100%;max-width:760px;margin:0 auto}
     .wd-text p.wtag{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--r);margin-bottom:4px;line-height:1.6}
+    .wd-page .wd-text p.wd-lede{font-size:clamp(1.1rem,2vw,1.3rem);font-weight:400;line-height:1.45;color:var(--w);text-align:left;hyphens:manual;-webkit-hyphens:manual;margin:-4px 0 14px}
     @media(max-width:768px){.wd-page .wd-pic{padding:22px 22px 0}.wd-page .wd-img{max-height:60vh}}
     .wd-text h2{font-size:1.05rem;font-weight:600;letter-spacing:.02em;margin:26px 0 8px}
     .art-next{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
@@ -446,6 +447,7 @@
 <div class="wd-text">
 <p class="wtag" data-i18n="wk-contextos-tag">Danza teatro · 2025</p>
 <h1>Contextos</h1>
+<p class="wd-lede" data-i18n="wk-contextos-lede">Danza entre Cartagena y Berlín, con Palo Santo en vivo.</p>
 <p class="wd-meta" data-i18n="wk-contextos-meta">Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlín · 4–6 sep 2025</p>
 <p data-i18n="wk-contextos-p1">Contextos es un intercambio cultural y artístico entre Memorias Danza Teatro, una compañía de Cartagena, Colombia, y Schw3rpunkt Kollektiv, de Berlín. Bajo la dirección de los coreógrafos Alex May y Gabriel Galíndez Cruz, jóvenes bailarines de ambas ciudades aportan su propio contexto y su historia a una pregunta: ¿cómo moldean los lugares de donde venimos la forma en que habitamos el cuerpo? La obra toma su título de una idea compartida: "Yo soy porque nosotros somos".</p>
 <p data-i18n="wk-contextos-p2">La obra tiene sus raíces en los bailes cantados del Caribe afrocolombiano, que se encuentran en escena con el movimiento contemporáneo. Palo Santo puso los tambores y las voces, tocando bullerengue en vivo para acompañar a los bailarines. En escena estuvieron Diana Cepeda, Benjamin Sarmiento, Federico Hernandez y Marly Herazo, con música compuesta por Luis David Herrera Jiménez.</p>
@@ -564,6 +566,7 @@ const T={
     'hero-intro':'Palo Santo is a band, and also a cultural facilitator. When an idea or a project moves with our music, we try to support it with whatever we have: our drums, our voices, our space.',
     'wk-more':'Read more','wk-contextos-tag':'Dance theatre · 2025','wk-contextos-sum':'Live music for a dance theatre exchange between Cartagena and Berlin.',
     'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlin · 4–6 Sep 2025',
+    'wk-contextos-lede':'Dance between Cartagena and Berlin, with Palo Santo live.',
     'wk-contextos-p1':'Contextos is a cultural and artistic exchange between Memorias Danza Teatro, a company from Cartagena, Colombia, and Schw3rpunkt Kollektiv from Berlin. Led by choreographers Alex May and Gabriel Galíndez Cruz, young dancers from both cities bring their own context and history to one question: how do the places we come from shape the way we live in our bodies? The piece takes its title from a shared idea, "I am because we are".',
     'wk-contextos-p2':'The work is rooted in the bailes cantados, the sung dances of the Afro-Colombian Caribbean, which meet contemporary movement on stage. Palo Santo added the drums and voices, playing bullerengue live to accompany the dancers. On stage were Diana Cepeda, Benjamin Sarmiento, Federico Hernandez and Marly Herazo, with music composed by Luis David Herrera Jiménez.',
     'wk-contextos-p2b':'It was an experiment between live music and movement, and each one shaped the other. The music changed the choreography, just as the choreography changed the way the drums were played.',
@@ -588,6 +591,7 @@ const T={
     'hero-intro':'Palo Santo es una banda, y también un facilitador cultural. Cuando una idea o un proyecto se mueve con nuestra música, intentamos apoyarlo con lo que tenemos: nuestros tambores, nuestras voces, nuestro espacio.',
     'wk-more':'Leer más','wk-contextos-tag':'Danza teatro · 2025','wk-contextos-sum':'Música en vivo para un intercambio de danza teatro entre Cartagena y Berlín.',
     'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlín · 4–6 sep 2025',
+    'wk-contextos-lede':'Danza entre Cartagena y Berlín, con Palo Santo en vivo.',
     'wk-contextos-p1':'Contextos es un intercambio cultural y artístico entre Memorias Danza Teatro, una compañía de Cartagena, Colombia, y Schw3rpunkt Kollektiv, de Berlín. Bajo la dirección de los coreógrafos Alex May y Gabriel Galíndez Cruz, jóvenes bailarines de ambas ciudades aportan su propio contexto y su historia a una pregunta: ¿cómo moldean los lugares de donde venimos la forma en que habitamos el cuerpo? La obra toma su título de una idea compartida: "Yo soy porque nosotros somos".',
     'wk-contextos-p2':'La obra tiene sus raíces en los bailes cantados del Caribe afrocolombiano, que se encuentran en escena con el movimiento contemporáneo. Palo Santo puso los tambores y las voces, tocando bullerengue en vivo para acompañar a los bailarines. En escena estuvieron Diana Cepeda, Benjamin Sarmiento, Federico Hernandez y Marly Herazo, con música compuesta por Luis David Herrera Jiménez.',
     'wk-contextos-p2b':'Fue un experimento entre música en vivo y movimiento, y cada uno influyó en el otro. La música cambió la coreografía, igual que la coreografía cambió la forma de tocar los tambores.',
@@ -622,6 +626,7 @@ const T={
     'wk-contextos-tag':'Tanztheater · 2025',
     'wk-contextos-sum':'Livemusik für einen Tanztheater-Austausch zwischen Cartagena und Berlin.',
     'wk-contextos-meta':'Memorias Danza Teatro × Schw3rpunkt Kollektiv · ACUD Theater, Berlin · 4.–6. Sep. 2025',
+    'wk-contextos-lede':'Tanz zwischen Cartagena und Berlin, mit Palo Santo live.',
     'wk-contextos-p1':'Contextos ist ein kultureller und künstlerischer Austausch zwischen Memorias Danza Teatro, einer Kompanie aus Cartagena, Kolumbien, und dem Schw3rpunkt Kollektiv aus Berlin. Unter der Leitung der Choreografen Alex May und Gabriel Galíndez Cruz bringen junge Tänzerinnen und Tänzer aus beiden Städten ihren eigenen Kontext und ihre Geschichte in eine Frage ein: Wie prägen die Orte, aus denen wir kommen, die Art, wie wir in unseren Körpern leben? Das Stück verdankt seinen Titel einer gemeinsamen Idee: „Ich bin, weil wir sind“.',
     'wk-contextos-p2':'Die Arbeit wurzelt in den Bailes cantados, den gesungenen Tänzen der afrokolumbianischen Karibik, die auf der Bühne auf zeitgenössische Bewegung treffen. Palo Santo steuerte Trommeln und Stimmen bei und begleitete die Tänzerinnen und Tänzer live mit Bullerengue. Auf der Bühne standen Diana Cepeda, Benjamin Sarmiento, Federico Hernandez und Marly Herazo, die Musik komponierte Luis David Herrera Jiménez.',
     'wk-contextos-p2b':'Es war ein Experiment zwischen Livemusik und Bewegung, und beides prägte sich gegenseitig. Die Musik veränderte die Choreografie, so wie die Choreografie veränderte, wie die Trommeln gespielt wurden.',
