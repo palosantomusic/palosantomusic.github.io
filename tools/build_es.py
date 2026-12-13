@@ -40,16 +40,16 @@ PAGES = {
     "work.html": {
         "es": {
             "title": "Proyectos: danza teatro, carnaval y colaboraciones culturales | Palo Santo",
-            "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen y más.",
+            "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen, Bulla de Matronas y más.",
             "social": "Palo Santo es una banda afrocolombiana en Berlín que también crea espacios para la música, el baile y la cultura.",
-            "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Karneval der Kulturen, Alborada Bullerenguera, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
+            "keywords": "Palo Santo, banda afrocolombiana Berlín, Contextos, Karneval der Kulturen, Alborada Bullerenguera, Bulla de Matronas, danza teatro Berlín, proyectos culturales Berlín, bullerengue Berlín, música colombiana Berlín",
             "group": "Banda del Caribe colombiano con sede en Berlín que también facilita espacios para la música, el baile y la cultura.",
         },
         "de": {
             "title": "Projekte: Tanztheater, Karneval und kulturelle Kooperationen | Palo Santo",
-            "description": "Palo Santo ist eine afrokolumbianische Band in Berlin, die auch Räume für Musik, Tanz und Kultur schafft. Contextos, Karneval der Kulturen und mehr.",
+            "description": "Palo Santo ist eine afrokolumbianische Band in Berlin, die auch Räume für Musik, Tanz und Kultur schafft. Contextos, Karneval der Kulturen, Bulla de Matronas und mehr.",
             "social": "Palo Santo ist eine afrokolumbianische Band in Berlin, die auch Räume für Musik, Tanz und Kultur schafft.",
-            "keywords": "Palo Santo, afrokolumbianische Band Berlin, Contextos, Karneval der Kulturen, Alborada Bullerenguera, Tanztheater Berlin, Kulturprojekte Berlin, Bullerengue Berlin, kolumbianische Musik Berlin",
+            "keywords": "Palo Santo, afrokolumbianische Band Berlin, Contextos, Karneval der Kulturen, Alborada Bullerenguera, Bulla de Matronas, Tanztheater Berlin, Kulturprojekte Berlin, Bullerengue Berlin, kolumbianische Musik Berlin",
             "group": "Band der kolumbianischen Karibik aus Berlin, die auch Räume für Musik, Tanz und Kultur schafft.",
         },
     },
@@ -99,6 +99,22 @@ PAGES = {
             "social": "Die Comparsa Nr. 43 brachte den Bullerengue beim Karneval der Kulturen 2026 auf die Straßen Berlins.",
             "keywords": "Karneval der Kulturen 2026, Alborada Bullerenguera, Comparsa 43, Bullerengue Berlin, Canoafolk, Memorias Danza Teatro, Palo Santo, Karneval Berlin, afrokolumbianisch",
             "event": "Palo Santo, Canoafolk und Memorias Danza Teatro zogen als Comparsa Nr. 43 beim Karneval der Kulturen durch Berlin und brachten den Bullerengue auf die Straße.",
+        },
+    },
+    "work/bulla-de-matronas-2026/index.html": {
+        "es": {
+            "title": "Bulla de Matronas en Berlín: concierto de bullerengue en vivo 2026 | Palo Santo",
+            "description": "Vacile Collective y Palo Santo trajeron a Bulla de Matronas, maestras del bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y un taller. Fotos e historia.",
+            "social": "Las maestras de Bulla de Matronas en vivo en Berlín, con Palo Santo en tarima.",
+            "keywords": "Bulla de Matronas, La Poderosa, Eco de Tambo, bullerengue Berlín, Panke Culture, El Vacile, Vacile Collective, Palo Santo, música afrocolombiana Berlín, Caribe colombiano",
+            "event": "Vacile Collective y Palo Santo trajeron a Berlín a las maestras del bullerengue de Bulla de Matronas para un concierto en vivo en Panke Culture y un taller abierto.",
+        },
+        "de": {
+            "title": "Bulla de Matronas in Berlin: Live-Bullerengue-Konzert 2026 | Palo Santo",
+            "description": "Vacile Collective und Palo Santo holten Bulla de Matronas, Bullerengue-Maestras von der kolumbianischen Karibikküste, für ein Konzert und einen Workshop ins Panke Culture Berlin. Fotos und Geschichte.",
+            "social": "Die Bullerengue-Maestras von Bulla de Matronas live in Berlin, mit Palo Santo auf der Bühne.",
+            "keywords": "Bulla de Matronas, La Poderosa, Eco de Tambo, Bullerengue Berlin, Panke Culture, El Vacile, Vacile Collective, Palo Santo, afrokolumbianische Musik Berlin, kolumbianische Karibik",
+            "event": "Vacile Collective und Palo Santo holten die Bullerengue-Maestras von Bulla de Matronas für ein Live-Konzert im Panke Culture und einen offenen Workshop nach Berlin.",
         },
     },
 }
@@ -176,6 +192,11 @@ def build(name: str, lang: str, cfg: dict) -> None:
         for attr in ("src", "href", "poster", "data-full"):
             if tag.has_attr(attr):
                 tag[attr] = to_parent(tag[attr])
+        if tag.has_attr("srcset"):
+            tag["srcset"] = ", ".join(
+                " ".join([to_parent(part.split()[0])] + part.split()[1:])
+                for part in tag["srcset"].split(",")
+            )
     for style in soup.find_all("style"):
         style.string = re.sub(r"url\('((?:\.\./)*)assets/", r"url('../\1assets/", style.string)
 
