@@ -236,6 +236,12 @@
     .cdate-yr{font-size:.75rem;font-weight:300;letter-spacing:.14em;opacity:.6;margin-top:2px}
     .cinfo{min-width:0}
     .cname{font-size:1rem;font-weight:700;color:var(--w);margin-bottom:4px}
+    .cproj{color:inherit;text-decoration:none;transition:color .2s}
+    .cproj-ic{display:inline-block;vertical-align:-1px;margin-left:6px;color:var(--p);transition:transform .2s ease-out}
+    .cproj:hover{color:var(--p)}
+    .cproj-nw{white-space:nowrap}
+    .cproj:hover .cproj-ic{transform:translate(2px,-2px)}
+    .cproj:focus-visible{outline:2px solid var(--p);outline-offset:3px;border-radius:4px}
     .cvenue{font-size:.75rem;font-weight:300;opacity:.55;letter-spacing:.06em}
     .ctag{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(165,95,245,.3);color:var(--p);border-radius:999px;white-space:nowrap;flex-shrink:0}
     @media(max-width:768px){
@@ -597,81 +603,87 @@
 <div class="sh rv"><div class="sr"></div><h2 class="st" data-i18n="concerts-title">Conciertos Recientes</h2><div class="sr"></div></div>
 <div class="clist">
 <div class="citem rv">
-<div class="cdate"><div class="cdate-day">06</div><div class="cdate-mon">Dec</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">06</div><div class="cdate-mon" data-i18n="mon-dec">Dic</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Folkolumbianisch! Luces por el Pacífico</div><div class="cvenue">KulturMarktHalle · Berlin Prenzlauer Berg</div></div>
-<span class="ctag">Festival</span>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
 <img alt="Folkolumbianisch! Luces por el Pacífico flyer" class="cthumb" data-full="../assets/folkolumbianisch-2026-full.webp" height="500" loading="lazy" src="../assets/folkolumbianisch-2026.webp" width="400"/>
 </div>
 <div class="citem rv d1">
-<div class="cdate"><div class="cdate-day">05</div><div class="cdate-mon">Dec</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">05</div><div class="cdate-mon" data-i18n="mon-dec">Dic</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Prevelitas · Una Luz por Colombia</div><div class="cvenue">Mommsenstadion Bar · Berlin Westend</div></div>
-<span class="ctag">Festival</span>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
 <img alt="Prevelitas · Una Luz por Colombia flyer" class="cthumb" data-full="../assets/una-luz-por-colombia-2026-full.webp" height="625" loading="lazy" src="../assets/una-luz-por-colombia-2026.webp" width="400"/>
 </div>
 <div class="citem rv d2">
-<div class="cdate"><div class="cdate-day">03</div><div class="cdate-mon">Oct</div><div class="cdate-yr">2026</div></div>
-<div class="cinfo"><div class="cname">Salsa pa'l Pueblo</div><div class="cvenue">K-19 · Berlin Kreuzberg</div></div>
-<span class="ctag">Concert</span>
-<img alt="Salsa pa'l Pueblo flyer" class="cthumb" data-full="../assets/salsa-pal-pueblo-2026-full.webp" height="533" loading="lazy" src="../assets/salsa-pal-pueblo-2026.webp" width="400"/>
+<div class="cdate"><div class="cdate-day">20</div><div class="cdate-mon" data-i18n="mon-nov">Nov</div><div class="cdate-yr">2026</div></div>
+<div class="cinfo"><div class="cname"><a class="cproj" href="work/bulla-de-matronas-2026/">El Vacile · Bulla de <span class="cproj-nw">Matronas<svg aria-hidden="true" class="cproj-ic" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div><div class="cvenue">Panke Culture · Berlin</div></div>
+<span class="ctag" data-i18n="tag-concert">Concierto</span>
+<img alt="Bulla de Matronas live at El Vacile, Panke Culture" class="cthumb" data-full="../assets/bdm-cover.webp" height="400" loading="lazy" src="../assets/bdm-thumb.webp" width="400"/>
 </div>
 <div class="citem rv d3">
-<div class="cdate"><div class="cdate-day">12</div><div class="cdate-mon">Sep</div><div class="cdate-yr">2026</div></div>
-<div class="cinfo"><div class="cname">Ayllu-Fest</div><div class="cvenue">Intikuren · Berlin Schöneberg</div></div>
-<span class="ctag">Festival</span>
-<img alt="Ayllu-Fest flyer" class="cthumb" data-full="../assets/ayllu-fest-2026-full.webp" height="500" loading="lazy" src="../assets/ayllu-fest-2026.webp" width="400"/>
+<div class="cdate"><div class="cdate-day">03</div><div class="cdate-mon" data-i18n="mon-oct">Oct</div><div class="cdate-yr">2026</div></div>
+<div class="cinfo"><div class="cname">Salsa pa'l Pueblo</div><div class="cvenue">K-19 · Berlin Kreuzberg</div></div>
+<span class="ctag" data-i18n="tag-concert">Concierto</span>
+<img alt="Salsa pa'l Pueblo flyer" class="cthumb" data-full="../assets/salsa-pal-pueblo-2026-full.webp" height="533" loading="lazy" src="../assets/salsa-pal-pueblo-2026.webp" width="400"/>
 </div>
 <div class="citem rv">
-<div class="cdate"><div class="cdate-day">06</div><div class="cdate-mon">Sep</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">12</div><div class="cdate-mon" data-i18n="mon-sep">Sep</div><div class="cdate-yr">2026</div></div>
+<div class="cinfo"><div class="cname">Ayllu-Fest</div><div class="cvenue">Intikuren · Berlin Schöneberg</div></div>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
+<img alt="Ayllu-Fest flyer" class="cthumb" data-full="../assets/ayllu-fest-2026-full.webp" height="500" loading="lazy" src="../assets/ayllu-fest-2026.webp" width="400"/>
+</div>
+<div class="citem rv chidden">
+<div class="cdate"><div class="cdate-day">06</div><div class="cdate-mon" data-i18n="mon-sep">Sep</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Noche de Tonada</div><div class="cvenue">Panke Culture · Berlin</div></div>
-<span class="ctag">Concert</span>
+<span class="ctag" data-i18n="tag-concert">Concierto</span>
 <img alt="Noche de Tonada flyer" class="cthumb" data-full="../assets/noche-de-tonada-2026-full.webp" height="499" loading="lazy" src="../assets/noche-de-tonada-2026.webp" width="400"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">05</div><div class="cdate-mon">Sep</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">05</div><div class="cdate-mon" data-i18n="mon-sep">Sep</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Threads of Liberation III</div><div class="cvenue">Renate Garden · Berlin</div></div>
-<span class="ctag">Festival</span>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
 <img alt="Threads of Liberation III flyer" class="cthumb" data-full="../assets/threads-liberation-2026-full.webp" height="500" loading="lazy" src="../assets/threads-liberation-2026.webp" width="400"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">20</div><div class="cdate-mon">Jun</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">20</div><div class="cdate-mon" data-i18n="mon-jun">Jun</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Auma Latin Flavors</div><div class="cvenue">van.hofen Gastrobar · Berlin Neukölln</div></div>
-<span class="ctag">Bar</span>
+<span class="ctag" data-i18n="tag-bar">Bar</span>
 <img alt="Auma Latin Flavors flyer" class="cthumb" data-full="../assets/auma-latin-flavors-2026-full.webp" height="500" loading="lazy" src="../assets/auma-latin-flavors-2026.webp" width="400"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">24</div><div class="cdate-mon">May</div><div class="cdate-yr">2026</div></div>
-<div class="cinfo"><div class="cname">Karneval der Kulturen Parade</div><div class="cvenue">Canoa Folk · Berlin</div></div>
-<span class="ctag">Carnival</span>
+<div class="cdate"><div class="cdate-day">24</div><div class="cdate-mon" data-i18n="mon-may">May</div><div class="cdate-yr">2026</div></div>
+<div class="cinfo"><div class="cname"><a class="cproj" href="work/karneval-der-kulturen-2026/">Karneval der Kulturen <span class="cproj-nw">Parade<svg aria-hidden="true" class="cproj-ic" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div><div class="cvenue">Canoa Folk · Berlin</div></div>
+<span class="ctag" data-i18n="tag-carnival">Carnaval</span>
 <img alt="Desfile Canoa Folk" class="cthumb" height="940" loading="lazy" src="../assets/WfogeTJbmbyOEQWtBKNysZbC.webp" width="1080"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">24</div><div class="cdate-mon">May</div><div class="cdate-yr">2026</div></div>
+<div class="cdate"><div class="cdate-day">24</div><div class="cdate-mon" data-i18n="mon-may">May</div><div class="cdate-yr">2026</div></div>
 <div class="cinfo"><div class="cname">Karneval der Kulturen</div><div class="cvenue">Klang Plaza · Berlin</div></div>
-<span class="ctag">Festival</span>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
 <img alt="KdK Klang Plaza" class="cthumb" height="1080" loading="lazy" src="../assets/jetcdNBfffeZTZlgGoyhzYGg.webp" width="1080"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">04</div><div class="cdate-mon">Oct</div><div class="cdate-yr">2025</div></div>
+<div class="cdate"><div class="cdate-day">04</div><div class="cdate-mon" data-i18n="mon-oct">Oct</div><div class="cdate-yr">2025</div></div>
 <div class="cinfo"><div class="cname">5 Years of Calentura Fest</div><div class="cvenue">Panke Culture · Berlin</div></div>
-<span class="ctag">Festival</span>
+<span class="ctag" data-i18n="tag-festival">Festival</span>
 <img alt="Calentura flyer" class="cthumb" height="1435" loading="lazy" src="../assets/calentura-flyer.webp" width="1006"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">4–6</div><div class="cdate-mon">Sep</div><div class="cdate-yr">2025</div></div>
-<div class="cinfo"><div class="cname">Contextos</div><div class="cvenue">ACUD Theater · Berlin</div></div>
-<span class="ctag">Theater</span>
+<div class="cdate"><div class="cdate-day">4–6</div><div class="cdate-mon" data-i18n="mon-sep">Sep</div><div class="cdate-yr">2025</div></div>
+<div class="cinfo"><div class="cname"><a class="cproj" href="work/contextos/"><span class="cproj-nw">Contextos<svg aria-hidden="true" class="cproj-ic" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div><div class="cvenue">ACUD Theater · Berlin</div></div>
+<span class="ctag" data-i18n="tag-theater">Teatro</span>
 <img alt="Contextos flyer" class="cthumb" height="1960" loading="lazy" src="../assets/contextos-1600.webp" width="1600"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">13</div><div class="cdate-mon">Jun</div><div class="cdate-yr">2025</div></div>
+<div class="cdate"><div class="cdate-day">13</div><div class="cdate-mon" data-i18n="mon-jun">Jun</div><div class="cdate-yr">2025</div></div>
 <div class="cinfo"><div class="cname">La Noche</div><div class="cvenue">Badehaus · Berlin</div></div>
-<span class="ctag">Club</span>
+<span class="ctag" data-i18n="tag-club">Club</span>
 <img alt="La Noche Badehaus" class="cthumb" height="1350" loading="lazy" src="../assets/NPtFFloKVQNFnRxVymmmxIVS.webp" width="1080"/>
 </div>
 <div class="citem rv chidden">
-<div class="cdate"><div class="cdate-day">23</div><div class="cdate-mon">Aug</div><div class="cdate-yr">2024</div></div>
+<div class="cdate"><div class="cdate-day">23</div><div class="cdate-mon" data-i18n="mon-aug">Ago</div><div class="cdate-yr">2024</div></div>
 <div class="cinfo"><div class="cname">La Noche · Celebrating Afrolatin Culture</div><div class="cvenue">Maaya · Berlin</div></div>
-<span class="ctag">Club</span>
+<span class="ctag" data-i18n="tag-club">Club</span>
 <img alt="La Noche Maaya flyer" class="cthumb" height="1406" loading="lazy" src="../assets/la-noche-maaya-flyer.webp" width="1125"/>
 </div>
 </div>
@@ -969,7 +981,9 @@ const T={
     'about-rhythms-link':'Want to know more? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Read about cumbia and bullerengue</a>.',
     'ep-soon-tag':'Latest Release','ep-listen':'Listen Now','hero-h1':'Palo Santo · Colombian Caribbean music from Berlin','concerts-more':'Show more',
     'concerts-title':'Recent Concerts',
-    'footer-copy':'© 2026 Palo Santo · Berlin'
+    'footer-copy':'© 2026 Palo Santo · Berlin',
+    'mon-jun':'Jun','mon-aug':'Aug','mon-sep':'Sep','mon-oct':'Oct','mon-nov':'Nov','mon-dec':'Dec','mon-may':'May',
+    'tag-festival':'Festival','tag-carnival':'Carnival','tag-club':'Club','tag-concert':'Concert','tag-theater':'Theatre','tag-bar':'Bar'
   },
   es:{
     'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-work':'Proyectos','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto','menu-book':'Contratar la Banda',
@@ -981,7 +995,9 @@ const T={
     'about-rhythms-link':'¿Quieres saber más? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Lee sobre la cumbia y el bullerengue</a>.',
     'ep-soon-tag':'Nuevo lanzamiento','ep-listen':'Escuchar','hero-h1':'Palo Santo · Música del Caribe colombiano desde Berlín','concerts-more':'Ver más',
     'concerts-title':'Conciertos Recientes',
-    'footer-copy':'© 2026 Palo Santo · Berlín'
+    'footer-copy':'© 2026 Palo Santo · Berlín',
+    'mon-jun':'Jun','mon-aug':'Ago','mon-sep':'Sep','mon-oct':'Oct','mon-nov':'Nov','mon-dec':'Dic','mon-may':'May',
+    'tag-festival':'Festival','tag-carnival':'Carnaval','tag-club':'Club','tag-concert':'Concierto','tag-theater':'Teatro','tag-bar':'Bar'
   },
   de:{
     'nav-about':'Über uns',
@@ -1004,7 +1020,9 @@ const T={
     'hero-h1':'Palo Santo · Musik der kolumbianischen Karibik aus Berlin',
     'concerts-more':'Mehr anzeigen',
     'concerts-title':'Letzte Konzerte',
-    'footer-copy':'© 2026 Palo Santo · Berlin'
+    'footer-copy':'© 2026 Palo Santo · Berlin',
+    'mon-jun':'Jun','mon-aug':'Aug','mon-sep':'Sep','mon-oct':'Okt','mon-nov':'Nov','mon-dec':'Dez','mon-may':'Mai',
+    'tag-festival':'Festival','tag-carnival':'Karneval','tag-club':'Club','tag-concert':'Konzert','tag-theater':'Theater','tag-bar':'Bar'
   }
 };
 function applyLang(lang){
