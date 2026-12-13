@@ -284,6 +284,11 @@
     .wd-links a{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--p);text-decoration:none;border:1px solid var(--bp);border-radius:999px;padding:9px 18px;transition:background-color .3s,border-color .3s}
     .wd-video{padding:0 36px 24px}
     .wd-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--dk)}
+    .yt-lite{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--dk);cursor:pointer}
+    .yt-lite img{display:block;width:100%;height:100%;object-fit:cover}
+    .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);opacity:.9;transition:opacity .2s}
+    .yt-lite:hover .yt-play,.yt-lite:focus-visible .yt-play{opacity:1}
+    .yt-lite:focus-visible{outline:2px solid var(--p);outline-offset:3px}
     .wd-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 36px}
     .wd-gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
     .wd-gal-m{grid-template-columns:1fr 1fr}
@@ -428,7 +433,7 @@
 <article class="wd wd-long wd-page">
 <div class="wd-in">
 <div class="wd-pic">
-<img alt="Contextos flyer" class="wd-img" height="4752" loading="lazy" src="../../../assets/contextos.webp" width="3880"/>
+<img alt="Contextos flyer" class="wd-img" height="4752" loading="lazy" sizes="(max-width: 700px) 80vw, 340px" src="../../../assets/contextos-1000.webp" srcset="../../assets/contextos-1000.webp 1000w, ../../assets/contextos-1600.webp 1600w, ../../assets/contextos.webp 3880w" width="3880"/>
 </div>
 <div class="wd-text">
 <p class="wtag" data-i18n="wk-contextos-tag">Danza teatro · 2025</p>
@@ -446,7 +451,7 @@
 </div>
 </div>
 <div class="wd-video">
-<iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/ehi_NbVVH1U" title="Contextos"></iframe>
+<button class="yt-lite" data-title="Contextos" data-yt="ehi_NbVVH1U" type="button"><img alt="" decoding="async" height="720" loading="lazy" src="https://i.ytimg.com/vi/ehi_NbVVH1U/maxresdefault.jpg" width="1280"/><svg aria-hidden="true" class="yt-play" viewbox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e00"></path><path d="M45 24 27 14v20z" fill="#fff"></path></svg><span class="sr-only" data-i18n="vid-play">Ver video: Contextos</span></button>
 </div>
 <div class="wd-gal">
 <img alt="Two dancers share a smile on stage during Contextos" data-full="../../../assets/contextos-1-lg.webp" height="667" loading="lazy" src="../../../assets/contextos-1.webp" width="1000"/>
@@ -549,6 +554,7 @@ const T={
     'wk-contextos-credit':'Photos: Alfredo Marimon, Tere Gaviria and David Bucheli (photo documentation).',
     'wk-link-acud':'ACUD Theater programme (German)','wk-link-goethe':'Goethe-Institut project page (German)','wk-link-eu':'El Universal article (Spanish)',
     'wk-kdk-tag':'Karneval der Kulturen · 2026','wk-kdk-sum':'We took bullerengue to the streets of Berlin with Canoafolk and Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlin · 24 May 2026','wk-kdk-p1':'On 24 May we took bullerengue to the streets at Berlin\'s Karneval der Kulturen. It was a collaboration between Canoafolk, Memorias Danza Teatro and Palo Santo Music, and we paraded as Comparsa No. 43, starting from Frankfurter Allee / Proskauer Straße at 3 pm.','wk-kdk-p2':'Bullerengue is an Afro-Colombian rhythm from the Caribbean coast and the Urabá region. It was born from the resistance and collective memory of the descendants of the cimarrones, and it has been passed down from generation to generation, above all by women: call and response, powerful drums and a circle dance that stays close to the ground. We wanted to bring that feeling of community and kinship to the carnival, lived through dance, song and music, here in Berlin\'s Latin diaspora.','wk-kdk-credit':'Photos: Nelson Suarez Photography','wk-kdk-p3':'The idea behind the collaboration was to give visibility to Memorias Danza Teatro, a foundation from Cartagena that has worked with art, culture and Afro-Colombian dance for more than ten years and is now setting up a home for its community. Its director, Alex May, joined us as a special guest, and in May we held workshops in Berlin, open to everyone and by donation, to support their work.',
+    'vid-play':'Play video: Contextos',
     'art-back':'All projects','art-more':'More projects',
     'cta-tag':'Book Palo Santo','cta-title':'Book Palo Santo','cta-sub':'Available for festivals, clubs, cultural events and private bookings across Europe.','cta-btn':'Email us',
     'footer-copy':'© 2026 Palo Santo · Berlin'
@@ -565,6 +571,7 @@ const T={
     'wk-contextos-credit':'Fotos: Alfredo Marimon, Tere Gaviria y David Bucheli (documentación fotográfica).',
     'wk-link-acud':'Programa del ACUD Theater (alemán)','wk-link-goethe':'Página del proyecto en el Goethe-Institut (alemán)','wk-link-eu':'Artículo de El Universal (español)',
     'wk-kdk-tag':'Karneval der Kulturen · 2026','wk-kdk-sum':'Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No. 43 · Berlín · 24 may 2026','wk-kdk-p1':'El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo Music, y desfilamos como Comparsa No. 43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.','wk-kdk-p2':'El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.','wk-kdk-credit':'Fotos: Nelson Suarez Photography','wk-kdk-p3':'La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa\' apoyar su trabajo.',
+    'vid-play':'Ver video: Contextos',
     'art-back':'Todos los proyectos','art-more':'Más proyectos',
     'cta-tag':'Contrata a Palo Santo','cta-title':'Contrata a Palo Santo','cta-sub':'Disponibles para festivales, clubes, eventos culturales y contrataciones privadas en toda Europa.','cta-btn':'Escríbenos',
     'footer-copy':'© 2026 Palo Santo · Berlín'
@@ -599,6 +606,7 @@ const T={
     'wk-kdk-p2':'Bullerengue ist ein afrokolumbianischer Rhythmus von der Karibikküste und aus der Region Urabá. Er entstand aus dem Widerstand und dem kollektiven Gedächtnis der Nachfahren der Cimarrones und wurde von Generation zu Generation weitergegeben, vor allem von Frauen: Ruf und Antwort, kraftvolle Trommeln und ein Kreistanz nah am Boden. Dieses Gefühl von Gemeinschaft und Verbundenheit, gelebt durch Tanz, Gesang und Musik, wollten wir zum Karneval bringen, hier in der lateinamerikanischen Diaspora Berlins.',
     'wk-kdk-credit':'Fotos: Nelson Suarez Photography',
     'wk-kdk-p3':'Mit der Zusammenarbeit wollten wir Memorias Danza Teatro sichtbar machen, eine Stiftung aus Cartagena, die seit mehr als zehn Jahren mit Kunst, Kultur und afrokolumbianischem Tanz arbeitet und gerade ein Zuhause für ihre Community aufbaut. Ihr Leiter Alex May war als besonderer Gast dabei, und im Mai gaben wir in Berlin Workshops, offen für alle und auf Spendenbasis, um ihre Arbeit zu unterstützen.',
+    'vid-play':'Video abspielen: Contextos',
     'art-back':'Alle Projekte',
     'art-more':'Weitere Projekte',
     'cta-tag':'Palo Santo buchen',
@@ -617,6 +625,13 @@ function applyLang(lang){
 }
 const PAGE_LANG=['es','de'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
 applyLang(PAGE_LANG);
+document.querySelectorAll('.yt-lite').forEach(b=>b.addEventListener('click',()=>{
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&hl='+document.documentElement.lang;
+  f.title=b.dataset.title;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+  b.replaceWith(f);f.focus();
+}));
 document.querySelectorAll('#lang-sw a').forEach(a=>a.addEventListener('click',e=>{
   if(location.hash){e.preventDefault();location.href=a.href+location.hash;}
 }));
