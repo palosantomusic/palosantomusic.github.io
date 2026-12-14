@@ -23,14 +23,14 @@ LOCALE = {"en": "en_GB", "es": "es_ES", "de": "de_DE"}
 PAGES = {
     "index.html": {
         "es": {
-            "title": "Palo Santo · Banda del Caribe colombiano en Berlín | Bullerengue",
+            "title": "Palo Santo · Música del Caribe colombiano en Berlín | Bullerengue",
             "description": "Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia.",
             "social": "Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor",
             "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
             "group": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
         },
         "de": {
-            "title": "Palo Santo · Band der kolumbianischen Karibik in Berlin | Bullerengue",
+            "title": "Palo Santo · Musik der kolumbianischen Karibik in Berlin | Bullerengue",
             "description": "Palo Santo ist eine Band der kolumbianischen Karibik in Berlin. Sie spielt Bullerengue, Cumbia und afrokolumbianische Folklore: Puya, Mapalé und die Rhythmen der kolumbianischen Karibikküste.",
             "social": "Band der kolumbianischen Karibik in Berlin · Bullerengue · Afrokolumbianisch · Folklore",
             "keywords": "Palo Santo, kolumbianische Band Berlin, Band kolumbianische Karibik, Bullerengue, afrokolumbianisch, Folklore, kolumbianische Folklore, Cumbia, Puya, Mapalé, kolumbianische Musik, Berlin, Latin Band Berlin",
