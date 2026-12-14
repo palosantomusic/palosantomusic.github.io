@@ -37,7 +37,7 @@ PAGES = {
             "group": "Band der kolumbianischen Karibik aus Berlin, die Bullerengue, Cumbia, Puya, Mapalé und afrokolumbianische Folklore spielt.",
         },
     },
-    "work.html": {
+    "projects.html": {
         "es": {
             "title": "Proyectos: danza teatro, carnaval y colaboraciones culturales | Palo Santo",
             "description": "Palo Santo es una banda afrocolombiana en Berlín que también facilita espacios para la música, el baile y la cultura. Contextos, Karneval der Kulturen, Bulla de Matronas y más.",
@@ -69,7 +69,7 @@ PAGES = {
             "group": "Kolumbianische Band aus Berlin, die Cumbia, Bullerengue, Puya, Mapalé und weitere afrokolumbianische Rhythmen der Karibikküste spielt.",
         },
     },
-    "work/contextos/index.html": {
+    "projects/contextos/index.html": {
         "es": {
             "title": "Contextos: danza teatro y bullerengue en vivo | Palo Santo",
             "description": "Contextos, un intercambio de danza teatro entre Memorias Danza Teatro (Cartagena) y Schw3rpunkt Kollektiv (Berlín), con bullerengue en vivo de Palo Santo. ACUD Theater, sep 2025.",
@@ -85,7 +85,7 @@ PAGES = {
             "event": "Ein Tanztheater-Austausch zwischen Memorias Danza Teatro (Cartagena) und dem Schw3rpunkt Kollektiv (Berlin), verwurzelt in den Bailes cantados der afrokolumbianischen Karibik, mit Live-Bullerengue von Palo Santo.",
         },
     },
-    "work/karneval-der-kulturen-2026/index.html": {
+    "projects/karneval-der-kulturen-2026/index.html": {
         "es": {
             "title": "Alborada Bullerenguera en el Karneval der Kulturen 2026 | Palo Santo",
             "description": "Comparsa No. 43: Palo Santo, Canoafolk y Memorias Danza Teatro sacaron el bullerengue a las calles de Berlín en el Karneval der Kulturen 2026. Fotos e historia.",
@@ -101,7 +101,7 @@ PAGES = {
             "event": "Palo Santo, Canoafolk und Memorias Danza Teatro zogen als Comparsa Nr. 43 beim Karneval der Kulturen durch Berlin und brachten den Bullerengue auf die Straße.",
         },
     },
-    "work/bulla-de-matronas-2026/index.html": {
+    "projects/bulla-de-matronas-2026/index.html": {
         "es": {
             "title": "Bulla de Matronas en Berlín: concierto de bullerengue en vivo 2026 | Palo Santo",
             "description": "Vacile Collective y Palo Santo trajeron a Bulla de Matronas, maestras del bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y un taller. Fotos e historia.",
@@ -129,7 +129,7 @@ def lang_dict(src: str, lang: str) -> dict:
 
 
 def page_path(name: str) -> str:
-    """index.html -> '', work/contextos/index.html -> 'work/contextos/'."""
+    """index.html -> '', projects/contextos/index.html -> 'projects/contextos/'."""
     return name[: -len("index.html")] if name.endswith("index.html") else name
 
 
@@ -235,7 +235,38 @@ def build(name: str, lang: str, cfg: dict) -> None:
     print("wrote", f"{lang}/{name}", f"({len(words)} strings)")
 
 
+# Old URLs that moved. Each gets a small page that sends visitors (and Google) to the new one,
+# so links already shared keep working. GitHub Pages has no server-side redirects.
+REDIRECTS = {
+    "work.html": "projects.html",
+    "work/contextos/index.html": "projects/contextos/index.html",
+    "work/karneval-der-kulturen-2026/index.html": "projects/karneval-der-kulturen-2026/index.html",
+    "work/bulla-de-matronas-2026/index.html": "projects/bulla-de-matronas-2026/index.html",
+}
+
+REDIRECT_PAGE = """<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Palo Santo</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}" + location.hash)</script>
+</head><body><a href="{url}">{url}</a></body></html>
+"""
+
+
+def write_redirects() -> None:
+    for old, new in REDIRECTS.items():
+        for lang in ("en",) + LANGS:
+            prefix = "" if lang == "en" else lang + "/"
+            out = ROOT / (prefix + old)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(REDIRECT_PAGE.format(url=BASE + prefix + page_path(new)), encoding="utf-8")
+            print("redirect", prefix + old, "->", prefix + page_path(new))
+
+
 if __name__ == "__main__":
     for name, cfgs in PAGES.items():
         for lang in LANGS:
             build(name, lang, cfgs[lang])
+    write_redirects()
