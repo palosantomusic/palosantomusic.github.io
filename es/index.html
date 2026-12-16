@@ -6,9 +6,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0,viewport-fit=cover" name="viewport"/>
 <meta content="#0a0809" name="theme-color"/>
-<title>Palo Santo · Música del Caribe colombiano en Berlín | Bullerengue</title>
-<meta content="Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia." name="description"/>
-<meta content="Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín" name="keywords"/>
+<title>Palo Santo · Banda colombiana en Berlín | Música del Caribe colombiano</title>
+<meta content="Palo Santo es una banda colombiana en Berlín que toca en vivo la música de la costa Caribe: bullerengue, cumbia, porro, puya y mapalé. Para conciertos, festivales, carnaval, danza y teatro." name="description"/>
+<meta content="Palo Santo, banda colombiana Berlín, banda colombiana en Berlín, contratar banda colombiana, banda de cumbia Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín" name="keywords"/>
 <link href="https://palosantomusic.de/es/" rel="canonical"/>
 <link href="https://palosantomusic.de/" hreflang="en" rel="alternate"/>
 <link href="https://palosantomusic.de/es/" hreflang="es" rel="alternate"/>
@@ -24,7 +24,12 @@
   "@context": "https://schema.org",
   "@type": "MusicGroup",
   "name": "Palo Santo",
-  "description": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
+  "description": "Banda colombiana con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "Berlin, Germany"
+  },
+  "areaServed": "Berlin",
   "genre": [
     "Bullerengue",
     "Cumbia",
@@ -42,15 +47,15 @@
   "email": "palosantomusicberlin@gmail.com"
 }
 </script>
-<meta content="Palo Santo · Música del Caribe colombiano en Berlín | Bullerengue" property="og:title"/>
-<meta content="Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor" property="og:description"/>
+<meta content="Palo Santo · Banda colombiana en Berlín | Música del Caribe colombiano" property="og:title"/>
+<meta content="Banda colombiana en Berlín · Bullerengue · Afrocolombiano · Folclor" property="og:description"/>
 <meta content="https://palosantomusic.de/assets/og-image.jpg" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="https://palosantomusic.de/es/" property="og:url"/>
 <meta content="Palo Santo" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Palo Santo · Música del Caribe colombiano en Berlín | Bullerengue" name="twitter:title"/>
-<meta content="Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor" name="twitter:description"/>
+<meta content="Palo Santo · Banda colombiana en Berlín | Música del Caribe colombiano" name="twitter:title"/>
+<meta content="Banda colombiana en Berlín · Bullerengue · Afrocolombiano · Folclor" name="twitter:description"/>
 <meta content="https://palosantomusic.de/assets/og-image.jpg" name="twitter:image"/>
 <link href="../assets/asset-1ec4875a.png" rel="icon" type="image/png"/>
 <link as="font" crossorigin="" href="/assets/fonts/suse-latin.woff2" rel="preload" type="font/woff2"/>
@@ -98,6 +103,7 @@
     .hlogo{width:clamp(280px,52vw,600px);opacity:0;animation:fu 1.4s ease .3s forwards;background:transparent}
     .hlogo svg{background:transparent;width:100%;height:auto;overflow:visible}
     .footer-logo svg{overflow:visible}
+    .htag{font-size:clamp(.85rem,1.5vw,1.1rem);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--w);margin:-6px 0 0;opacity:0;animation:fu 1s ease .9s forwards;text-shadow:0 1px 12px rgba(0,0,0,.6)}
     .hcta{display:flex;gap:16px;opacity:0;animation:fu 1s ease 1.2s forwards}
 
     /* ── BUTTONS — pill shape ── */
@@ -144,6 +150,13 @@
     /* ── MUSIC ── */
     #music{background:transparent;overflow:visible}
     #contact{background:var(--dk);max-width:100%;padding:0}
+    .bk-q{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.15;text-align:center;margin:0 0 24px}
+    .bk-f{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin:36px 0 8px}
+    .bk-f h4{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--r);margin:0 0 8px}
+    .bk-f p{font-size:1rem;font-weight:300;line-height:1.7;color:rgba(245,242,240,.85);margin:0}
+    #booking .bk-cta{text-align:center;margin-top:36px}
+    #booking .bk-mail{text-align:center;margin-top:14px;font-size:.85rem;color:rgba(245,242,240,.7);user-select:all}
+    @media(max-width:640px){.bk-f{grid-template-columns:1fr}}
     .epg{display:flex;justify-content:center;gap:24px;max-width:680px;margin:0 auto;padding:30px;overflow:visible}
     .epg .epc{width:clamp(260px,40vw,320px);flex-shrink:0}
     .epc{background:transparent;border:1px solid var(--bp);overflow:visible;border-radius:16px;position:relative;transition:transform .5s cubic-bezier(.25,.46,.45,.94),box-shadow .5s}
@@ -525,15 +538,15 @@
 <div class="hoverlay"></div>
 <div class="hfade"></div>
 <div class="hcontent">
-<h1 class="sr-only" data-i18n="hero-h1">Palo Santo · Música del Caribe colombiano desde Berlín</h1>
 <div class="hlogo" id="hlogo">
 <svg aria-hidden="true" focusable="false" viewbox="0 0 1010 864" xmlns="http://www.w3.org/2000/svg">
 <use href="#ps-logo"></use>
 </svg>
 </div>
+<h1 class="htag" data-i18n="hero-h1"><span class="sr-only">Palo Santo · </span>Banda colombiana en Berlín</h1>
 <div class="hcta">
 <a class="btn btn-p" data-i18n="hero-listen" href="#music">Escuchar</a>
-<a class="btn btn-o" data-i18n="hero-book" href="mailto:palosantomusicberlin@gmail.com">Contratar la Banda</a>
+<a class="btn btn-o" data-i18n="hero-book" href="#booking">Contratar la Banda</a>
 </div>
 </div>
 </section>
@@ -691,6 +704,21 @@
 <span data-i18n="concerts-more" id="cmore-label">Ver más</span>
 <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M6 9l6 6 6-6"></path></svg>
 </button>
+</div>
+</section>
+<section id="booking">
+<div class="sw">
+<div class="sh rv"><div class="sr"></div><h2 class="st" data-i18n="book-title">Contrataciones</h2><div class="sr"></div></div>
+<div class="rv d1">
+<h3 class="bk-q" data-i18n="book-q">¿Buscas una banda colombiana en Berlín?</h3>
+<p class="abt" data-i18n="book-p">Palo Santo toca en vivo la música de la costa Caribe colombiana: cumbia, bullerengue, porro, puya y mapalé. Tocamos en conciertos, festivales, comparsas de carnaval, producciones de danza y teatro y eventos culturales, en Berlín y donde nos llamen.</p>
+<div class="bk-f">
+<div><h4 data-i18n="book-full-t">Banda completa</h4><p data-i18n="book-full">Voces y tambores tradicionales con bajo, guitarra y e-drums. Para tarimas, festivales y fiestas.</p></div>
+<div><h4 data-i18n="book-trad-t">Formato tradicional</h4><p data-i18n="book-trad">Tambores y voces, como nació esta música. Para grupos de baile, comparsas, teatro y espacios pequeños.</p></div>
+</div>
+<p class="bk-cta"><a class="btn btn-p" data-i18n="book-btn" href="mailto:palosantomusicberlin@gmail.com?subject=Booking%20Palo%20Santo">Escríbenos</a></p>
+<p class="bk-mail">palosantomusicberlin@gmail.com</p>
+</div>
 </div>
 </section>
 <section id="contact">
@@ -974,12 +1002,13 @@ const T={
   en:{
     'nav-about':'About','nav-music':'Music','nav-press':'Press','nav-concerts':'Concerts','nav-work':'Projects','nav-rhythms':'Our Rhythms','nav-contact':'Contact','menu-book':'Book the Band',
     'hero-listen':'Listen Now','hero-book':'Book the Band',
+    'hero-h1':'<span class="sr-only">Palo Santo · </span>Colombian band in Berlin','book-title':'Booking','book-q':'Looking for a Colombian band in Berlin?','book-p':'Palo Santo plays the music of Colombia\'s Caribbean coast live: cumbia, bullerengue, porro, puya and mapalé. We play concerts, festivals, carnival parades, dance and theatre productions and cultural events, in Berlin and beyond.','book-full-t':'Full band','book-full':'Voices and traditional drums with bass, guitar and e-drums. For stages, festivals and parties.','book-trad-t':'Traditional format','book-trad':'Drums and voices, the way the music was born. For dance groups, parades, theatre and smaller rooms.','book-btn':'Write to us',
     'about-p1':'<strong>PALO SANTO</strong> is a Berlin-based band rooted in the music of Colombia\'s Caribbean coast. Their full-band format is an ongoing experiment: it takes traditional rhythms as its foundation and transforms them for international stages, adding bass, guitar and e-drums to give new textures to the soundtrack of a collective cultural memory.',
     'about-p2':'But the experiment only works because the tradition came first. Palo Santo was formed playing traditional rhythms for folk dance groups, a practice the band keeps today by collaborating with theatre and dance companies. Cumbia, Bullerengue and Porro, played the way they should be and with deep respect for their roots.',
     'about-p3':'So the range is wide: from the full band to a traditional format. Palo Santo adapts to whatever each stage calls for.',
     'about-tag':'Afro Colombian Caribbean Rhythms',
     'about-rhythms-link':'Want to know more? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Read about cumbia and bullerengue</a>.',
-    'ep-soon-tag':'Latest Release','ep-listen':'Listen Now','hero-h1':'Palo Santo · Colombian Caribbean music from Berlin','concerts-more':'Show more',
+    'ep-soon-tag':'Latest Release','ep-listen':'Listen Now','concerts-more':'Show more',
     'concerts-title':'Recent Concerts',
     'footer-copy':'© 2026 Palo Santo · Berlin',
     'mon-jun':'Jun','mon-aug':'Aug','mon-sep':'Sep','mon-oct':'Oct','mon-nov':'Nov','mon-dec':'Dec','mon-may':'May',
@@ -988,12 +1017,13 @@ const T={
   es:{
     'nav-about':'Nosotros','nav-music':'Música','nav-press':'Fotos','nav-concerts':'Conciertos','nav-work':'Proyectos','nav-rhythms':'Nuestros Ritmos','nav-contact':'Contacto','menu-book':'Contratar la Banda',
     'hero-listen':'Escuchar','hero-book':'Contratar la Banda',
+    'hero-h1':'<span class="sr-only">Palo Santo · </span>Banda colombiana en Berlín','book-title':'Contrataciones','book-q':'¿Buscas una banda colombiana en Berlín?','book-p':'Palo Santo toca en vivo la música de la costa Caribe colombiana: cumbia, bullerengue, porro, puya y mapalé. Tocamos en conciertos, festivales, comparsas de carnaval, producciones de danza y teatro y eventos culturales, en Berlín y donde nos llamen.','book-full-t':'Banda completa','book-full':'Voces y tambores tradicionales con bajo, guitarra y e-drums. Para tarimas, festivales y fiestas.','book-trad-t':'Formato tradicional','book-trad':'Tambores y voces, como nació esta música. Para grupos de baile, comparsas, teatro y espacios pequeños.','book-btn':'Escríbenos',
     'about-p1':'<strong>PALO SANTO</strong> es una banda de Berlín con raíces en la música de la costa Caribe colombiana. Su formato completo es un experimento en marcha: toma los ritmos tradicionales como base y los transforma para tarimas internacionales. Agrega bajo, guitarra y e-drums para darle nuevas texturas a la banda sonora de una memoria cultural colectiva.',
     'about-p2':'Pero el experimento solo funciona porque la tradición vino primero. Palo Santo se formó montando ritmos tradicionales para grupos de baile folclórico, una costumbre que mantiene hoy colaborando con grupos de teatro y danza. Cumbia, Bullerengue y Porro, tocados como se debe y con mucho respeto a sus raíces.',
     'about-p3':'Por eso su rango es amplio: de la banda completa a un formato tradicional. Se adapta a lo que pida cada escenario.',
     'about-tag':'Ritmos Afrocolombianos del Caribe',
     'about-rhythms-link':'¿Quieres saber más? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Lee sobre la cumbia y el bullerengue</a>.',
-    'ep-soon-tag':'Nuevo lanzamiento','ep-listen':'Escuchar','hero-h1':'Palo Santo · Música del Caribe colombiano desde Berlín','concerts-more':'Ver más',
+    'ep-soon-tag':'Nuevo lanzamiento','ep-listen':'Escuchar','concerts-more':'Ver más',
     'concerts-title':'Conciertos Recientes',
     'footer-copy':'© 2026 Palo Santo · Berlín',
     'mon-jun':'Jun','mon-aug':'Ago','mon-sep':'Sep','mon-oct':'Oct','mon-nov':'Nov','mon-dec':'Dic','mon-may':'May',
@@ -1010,6 +1040,7 @@ const T={
     'menu-book':'Band buchen',
     'hero-listen':'Jetzt hören',
     'hero-book':'Band buchen',
+    'hero-h1':'<span class="sr-only">Palo Santo · </span>Kolumbianische Band in Berlin','book-title':'Booking','book-q':'Ihr sucht eine kolumbianische Band in Berlin?','book-p':'Palo Santo spielt live die Musik der kolumbianischen Karibikküste: Cumbia, Bullerengue, Porro, Puya und Mapalé. Wir spielen Konzerte, Festivals, Karnevalsumzüge, Tanz- und Theaterproduktionen und Kulturveranstaltungen, in Berlin und darüber hinaus.','book-full-t':'Volle Band','book-full':'Gesang und traditionelle Trommeln mit Bass, Gitarre und E-Drums. Für Bühnen, Festivals und Partys.','book-trad-t':'Traditionelles Format','book-trad':'Trommeln und Stimmen, so wie diese Musik entstanden ist. Für Tanzgruppen, Umzüge, Theater und kleinere Räume.','book-btn':'Schreibt uns',
     'about-p1':'<strong>PALO SANTO</strong> ist eine Berliner Band mit Wurzeln in der Musik der kolumbianischen Karibikküste. Ihr Full-Band-Format ist ein fortlaufendes Experiment: Es nimmt traditionelle Rhythmen als Fundament und verwandelt sie für internationale Bühnen. Bass, Gitarre und E-Drums geben dem Soundtrack eines kollektiven kulturellen Gedächtnisses neue Klangfarben.',
     'about-p2':'Doch das Experiment funktioniert nur, weil die Tradition zuerst da war. Palo Santo entstand, als die Musiker traditionelle Rhythmen für Folkloretanzgruppen spielten, und diese Praxis pflegt die Band bis heute in der Zusammenarbeit mit Theater- und Tanzkompanien. Cumbia, Bullerengue und Porro, gespielt, wie es sich gehört, und mit tiefem Respekt vor ihren Wurzeln.',
     'about-p3':'Deshalb ist die Bandbreite groß: von der kompletten Band bis zum traditionellen Format. Palo Santo passt sich an das an, was jede Bühne verlangt.',
@@ -1017,7 +1048,7 @@ const T={
     'about-rhythms-link':'Mehr erfahren? <a href="our-rhythms.html" style="color:var(--p);font-weight:700;text-decoration:none">Lies mehr über Cumbia und Bullerengue</a>.',
     'ep-soon-tag':'Neueste Veröffentlichung',
     'ep-listen':'Jetzt hören',
-    'hero-h1':'Palo Santo · Musik der kolumbianischen Karibik aus Berlin',
+    
     'concerts-more':'Mehr anzeigen',
     'concerts-title':'Letzte Konzerte',
     'footer-copy':'© 2026 Palo Santo · Berlin',
