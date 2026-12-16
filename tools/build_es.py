@@ -23,18 +23,18 @@ LOCALE = {"en": "en_GB", "es": "es_ES", "de": "de_DE"}
 PAGES = {
     "index.html": {
         "es": {
-            "title": "Palo Santo · Música del Caribe colombiano en Berlín | Bullerengue",
-            "description": "Palo Santo es una banda del Caribe colombiano en Berlín que toca bullerengue, cumbia y folclor afrocolombiano: puya, mapalé y los ritmos de la costa Caribe de Colombia.",
-            "social": "Banda del Caribe colombiano en Berlín · Bullerengue · Afrocolombiano · Folclor",
-            "keywords": "Palo Santo, banda colombiana Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
-            "group": "Banda del Caribe colombiano con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
+            "title": "Palo Santo · Banda colombiana en Berlín | Música del Caribe colombiano",
+            "description": "Palo Santo es una banda colombiana en Berlín que toca en vivo la música de la costa Caribe: bullerengue, cumbia, porro, puya y mapalé. Para conciertos, festivales, carnaval, danza y teatro.",
+            "social": "Banda colombiana en Berlín · Bullerengue · Afrocolombiano · Folclor",
+            "keywords": "Palo Santo, banda colombiana Berlín, banda colombiana en Berlín, contratar banda colombiana, banda de cumbia Berlín, banda del Caribe colombiano, bullerengue, afrocolombiano, folclor colombiano, cumbia, puya, mapalé, música colombiana, Berlín",
+            "group": "Banda colombiana con sede en Berlín que toca bullerengue, cumbia, puya, mapalé y folclor afrocolombiano.",
         },
         "de": {
-            "title": "Palo Santo · Musik der kolumbianischen Karibik in Berlin | Bullerengue",
-            "description": "Palo Santo ist eine Band der kolumbianischen Karibik in Berlin. Sie spielt Bullerengue, Cumbia und afrokolumbianische Folklore: Puya, Mapalé und die Rhythmen der kolumbianischen Karibikküste.",
-            "social": "Band der kolumbianischen Karibik in Berlin · Bullerengue · Afrokolumbianisch · Folklore",
-            "keywords": "Palo Santo, kolumbianische Band Berlin, Band kolumbianische Karibik, Bullerengue, afrokolumbianisch, Folklore, kolumbianische Folklore, Cumbia, Puya, Mapalé, kolumbianische Musik, Berlin, Latin Band Berlin",
-            "group": "Band der kolumbianischen Karibik aus Berlin, die Bullerengue, Cumbia, Puya, Mapalé und afrokolumbianische Folklore spielt.",
+            "title": "Palo Santo · Kolumbianische Band in Berlin | Musik der kolumbianischen Karibik",
+            "description": "Palo Santo ist eine kolumbianische Band in Berlin und spielt live die Musik der kolumbianischen Karibikküste: Bullerengue, Cumbia, Porro, Puya und Mapalé. Für Konzerte, Festivals, Karneval, Tanz und Theater.",
+            "social": "Kolumbianische Band in Berlin · Bullerengue · Afrokolumbianisch · Folklore",
+            "keywords": "Palo Santo, kolumbianische Band Berlin, kolumbianische Band buchen, Cumbia Band Berlin, Band kolumbianische Karibik, Bullerengue, afrokolumbianisch, Folklore, kolumbianische Folklore, Cumbia, Puya, Mapalé, kolumbianische Musik, Berlin, Latin Band Berlin",
+            "group": "Kolumbianische Band aus Berlin, die Bullerengue, Cumbia, Puya, Mapalé und afrokolumbianische Folklore spielt.",
         },
     },
     "projects.html": {
