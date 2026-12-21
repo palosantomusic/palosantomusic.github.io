@@ -120,17 +120,17 @@ PAGES = {
     "projects/tonada-berlin-2026/index.html": {
         "es": {
             "title": "Tonada en Berlín · Bullerengue 2026 | Palo Santo, banda colombiana en Berlín",
-            "description": "Palo Santo, banda colombiana en Berlín, se unió a Calentura y Somos para traer a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture para un concierto y talleres.",
-            "social": "Tonada, bullerengue de Barranquilla, en vivo en Berlín con Palo Santo, banda colombiana en Berlín, y Calentura.",
+            "description": "En Berlín, Palo Santo se unió a Calentura y Somos para traer a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture para un concierto y talleres.",
+            "social": "Tonada, bullerengue de Barranquilla, en vivo en Berlín con Palo Santo y Calentura.",
             "keywords": "banda colombiana Berlín, Palo Santo banda colombiana, Tonada, Tonada bullerengue, Mathieu Ruz, bullerengue Berlín, Panke Culture, Calentura Berlín, Palo Santo, música afrocolombiana Berlín, Caribe colombiano, Barranquilla",
-            "event": "Palo Santo, banda colombiana en Berlín, junto con Calentura y Somos trajo a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y talleres.",
+            "event": "En Berlín, Palo Santo, Calentura y Somos trajeron a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y talleres.",
         },
         "de": {
             "title": "Tonada in Berlin · Bullerengue 2026 | Palo Santo, kolumbianische Band in Berlin",
-            "description": "Palo Santo, eine kolumbianische Band in Berlin, holte mit Calentura und Somos Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture.",
-            "social": "Tonada, Bullerengue aus Barranquilla, live in Berlin mit Palo Santo, der kolumbianischen Band aus Berlin, und Calentura.",
+            "description": "In Berlin holte Palo Santo mit Calentura und Somos Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture.",
+            "social": "Tonada, Bullerengue aus Barranquilla, live in Berlin mit Palo Santo und Calentura.",
             "keywords": "kolumbianische Band Berlin, Palo Santo kolumbianische Band, Tonada, Tonada Bullerengue, Mathieu Ruz, Bullerengue Berlin, Panke Culture, Calentura Berlin, Palo Santo, afrokolumbianische Musik Berlin, kolumbianische Karibik, Barranquilla",
-            "event": "Palo Santo, eine kolumbianische Band in Berlin, holte zusammen mit Calentura und Somos Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture nach Berlin.",
+            "event": "In Berlin holte Palo Santo zusammen mit Calentura und Somos Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture nach Berlin.",
         },
     },
 }
