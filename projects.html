@@ -228,7 +228,7 @@
     }
       /* ── WORK ── */
     #work{background:transparent}
-    .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:900px;margin:0 auto}
+    .wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:0 auto}
     .wd-text h4{font-size:1.05rem;font-weight:600;letter-spacing:.02em;margin:26px 0 8px}
     a.wcard{text-decoration:none}
     .wcard{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--pn);border:1px solid var(--bp);border-radius:16px;overflow:hidden;cursor:pointer;color:var(--w);font-family:'SUSE',sans-serif;transition:transform .16s ease-out,border-color .3s,box-shadow .3s}
@@ -404,7 +404,16 @@
           <span class="wmore" data-i18n="wk-more">Read more</span>
         </span>
       </a>
-      <a href="projects/karneval-der-kulturen-2026/" class="wcard rv d1">
+      <a href="projects/tonada-berlin-2026/" class="wcard rv d1">
+        <img width="1400" height="933" src="assets/ton-cover.webp" alt="Tonada on stage at Panke Culture in front of a packed room" loading="lazy">
+        <span class="wbody">
+          <span class="wtag" data-i18n="wk-ton-tag">Concert &amp; workshops · 2026</span>
+          <span class="wtitle">Tonada</span>
+          <span class="wsum" data-i18n="wk-ton-sum">We helped bring Tonada, one of the leading bullerengue groups, to Berlin for a concert and workshops.</span>
+          <span class="wmore" data-i18n="wk-more">Read more</span>
+        </span>
+      </a>
+      <a href="projects/karneval-der-kulturen-2026/" class="wcard rv d2">
         <img width="1400" height="935" src="assets/kdk-parade-cover.webp" alt="Comparsa No. 43 of Canoafolk, Memorias Danza Teatro and Palo Santo at the Karneval der Kulturen parade" loading="lazy">
         <span class="wbody">
           <span class="wtag" data-i18n="wk-kdk-tag">Karneval der Kulturen · 2026</span>
@@ -413,7 +422,7 @@
           <span class="wmore" data-i18n="wk-more">Read more</span>
         </span>
       </a>
-      <a href="projects/contextos/" class="wcard rv d2">
+      <a href="projects/contextos/" class="wcard rv d3">
         <img width="1000" height="667" src="assets/contextos-2.webp" alt="Dancers of Contextos reaching toward each other on stage" loading="lazy">
         <span class="wbody">
           <span class="wtag" data-i18n="wk-contextos-tag">Dance theatre · 2025</span>
@@ -472,6 +481,8 @@ const T={
     'wk-kdk-tag':'Karneval der Kulturen · 2026','wk-kdk-sum':'We took bullerengue to the streets of Berlin with Canoafolk and Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No.&nbsp;43 · Berlin · 24&nbsp;May&nbsp;2026','wk-kdk-p1':'On 24 May we took bullerengue to the streets at Berlin\'s Karneval der Kulturen. It was a collaboration between Canoafolk, Memorias Danza Teatro and Palo Santo, and we paraded as Comparsa No.&nbsp;43, starting from Frankfurter Allee / Proskauer Straße at 3 pm.','wk-kdk-p2':'Bullerengue is an Afro-Colombian rhythm from the Caribbean coast and the Urabá region. It was born from the resistance and collective memory of the descendants of the cimarrones, and it has been passed down from generation to generation, above all by women: call and response, powerful drums and a circle dance that stays close to the ground. We wanted to bring that feeling of community and kinship to the carnival, lived through dance, song and music, here in Berlin\'s Latin diaspora.','wk-kdk-credit':'Photos: Nelson Suarez Photography','wk-kdk-p3':'The idea behind the collaboration was to give visibility to Memorias Danza Teatro, a foundation from Cartagena that has worked with art, culture and Afro-Colombian dance for more than ten years and is now setting up a home for its community. Its director, Alex May, joined us as a special guest, and that spring we held workshops in Berlin, open to everyone and by donation, to support their work.',
     'wk-bdm-tag':'Concert &amp; workshop · 2026',
     'wk-bdm-sum':'We brought the maestras of Bulla de Matronas to Berlin for a live bullerengue concert and an open workshop.',
+    'wk-ton-tag':'Concert &amp; workshops · 2026',
+    'wk-ton-sum':'We helped bring Tonada, one of the leading bullerengue groups, to Berlin for a concert and workshops.',
     'wk-bdm-meta':'Bulla de Matronas × Vacile Collective × Palo Santo · Panke Culture, Berlin · 20&nbsp;Nov&nbsp;2026',
     'wk-bdm-p1':'In November 2026, Vacile Collective and Palo Santo invited Bulla de Matronas to Berlin, a bullerengue group from Colombia\'s Caribbean coast represented by Tatiana Roa. On 20 November they played live at Panke Culture, and they also led a workshop open to the public, where people learned the origins, songs and rhythms of bullerengue straight from them.',
     'wk-bdm-p2':'Palo Santo went all in: we co-organised the visit and took charge of the music on stage. Musicians from our band and from Berlin\'s Colombian diaspora shared the stage with the maestras, always with one clear aim: to give the platform and the space to Bulla de Matronas and, above all, to La Poderosa, director of Eco de Tambo from San Juan de Urabá. The night was also a tribute to Etelvina Maldonado, Eustiquia Amaranto “La Justa” and Petrona Martínez.',
@@ -494,6 +505,8 @@ const T={
     'wk-kdk-tag':'Karneval der Kulturen · 2026','wk-kdk-sum':'Sacamos el bullerengue a las calles de Berlín con Canoafolk y Memorias Danza Teatro.','wk-kdk-meta':'Canoafolk × Memorias Danza Teatro × Palo Santo · Comparsa No.&nbsp;43 · Berlín · 24 may 2026','wk-kdk-p1':'El 24 de mayo sacamos el bullerengue a la calle en el Karneval der Kulturen de Berlín. Fue una colaboración entre Canoafolk, Memorias Danza Teatro y Palo Santo, y desfilamos como Comparsa No.&nbsp;43, desde Frankfurter Allee / Proskauer Straße, a las 15:00.','wk-kdk-p2':'El bullerengue es un ritmo afrocolombiano de la Costa Caribe y la región de Urabá. Nació de la resistencia y la memoria colectiva de los descendientes de los cimarrones, y lo han llevado de generación en generación sobre todo las mujeres: canto y respuesta, tambores potentes y un baile en rueda, pegado a la tierra. Al carnaval queríamos traerle esa sensación de comunidad y hermandad que se vive a través del baile, el canto y la música, aquí en la diáspora latina de Berlín.','wk-kdk-credit':'Fotos: Nelson Suarez Photography','wk-kdk-p3':'La idea de la colaboración era darle visibilidad a Memorias Danza Teatro, una fundación de Cartagena que lleva más de diez años trabajando con arte, cultura y danza afrocolombiana, y que busca adecuar una sede para su comunidad. Su director, Alex May, estuvo con nosotros como invitado especial, y en mayo hicimos talleres en Berlín, abiertos a todo el mundo y por donación, pa\' apoyar su trabajo.',
     'wk-bdm-tag':'Concierto y taller · 2026',
     'wk-bdm-sum':'Trajimos a las maestras de Bulla de Matronas a Berlín para un concierto de bullerengue en vivo y un taller abierto.',
+    'wk-ton-tag':'Concierto y talleres · 2026',
+    'wk-ton-sum':'Ayudamos a traer a Berlín a Tonada, uno de los grandes grupos de bullerengue, para un concierto y talleres.',
     'wk-bdm-meta':'Bulla de Matronas × Vacile Collective × Palo Santo · Panke Culture, Berlín · 20&nbsp;nov&nbsp;2026',
     'wk-bdm-p1':'En noviembre de 2026, Vacile Collective y Palo Santo invitamos a Berlín a Bulla de Matronas, agrupación de bullerengue del Caribe colombiano representada por Tatiana Roa. El 20 de noviembre tocaron en vivo en Panke Culture, y además dictaron un taller abierto al público donde los participantes aprendieron de ellas el origen, los cantos y los ritmos del bullerengue.',
     'wk-bdm-p2':'Palo Santo se echó el compromiso al hombro: coorganizamos la visita y nos encargamos de la música en tarima. Músicos de nuestra banda y de la diáspora colombiana de Berlín compartieron escenario con las maestras, siempre con un objetivo claro: darles la plataforma y el espacio a Bulla de Matronas y, en especial, a La Poderosa, directora de Eco de Tambo, de San Juan de Urabá. La noche fue también un homenaje a Etelvina Maldonado, Eustiquia Amaranto “La Justa” y Petrona Martínez.',
@@ -534,6 +547,8 @@ const T={
     'wk-kdk-p3':'Mit der Zusammenarbeit wollten wir Memorias Danza Teatro sichtbar machen, eine Stiftung aus Cartagena, die seit mehr als zehn Jahren mit Kunst, Kultur und afrokolumbianischem Tanz arbeitet und gerade ein Zuhause für ihre Community aufbaut. Ihr Leiter Alex May war als besonderer Gast dabei, und in diesem Frühjahr gaben wir in Berlin Workshops, offen für alle und auf Spendenbasis, um ihre Arbeit zu unterstützen.',
     'wk-bdm-tag':'Konzert &amp; Workshop · 2026',
     'wk-bdm-sum':'Wir haben die Maestras von Bulla de Matronas für ein Live-Bullerengue-Konzert und einen offenen Workshop nach Berlin geholt.',
+    'wk-ton-tag':'Konzert &amp; Workshops · 2026',
+    'wk-ton-sum':'Wir haben geholfen, Tonada, eine der führenden Bullerengue-Gruppen, für ein Konzert und Workshops nach Berlin zu holen.',
     'wk-bdm-meta':'Bulla de Matronas × Vacile Collective × Palo Santo · Panke Culture, Berlin · 20.&nbsp;Nov.&nbsp;2026',
     'wk-bdm-p1':'Im November 2026 haben Vacile Collective und Palo Santo Bulla de Matronas nach Berlin eingeladen, eine Bullerengue-Gruppe von der kolumbianischen Karibikküste, vertreten durch Tatiana Roa. Am 20. November spielten sie live im Panke Culture und gaben außerdem einen offenen Workshop, in dem die Teilnehmenden Herkunft, Gesänge und Rhythmen des Bullerengue direkt von ihnen lernten.',
     'wk-bdm-p2':'Palo Santo hat sich voll eingesetzt: Wir haben den Besuch mitorganisiert und uns um die Musik auf der Bühne gekümmert. Musikerinnen und Musiker unserer Band und der kolumbianischen Diaspora Berlins teilten die Bühne mit den Maestras, immer mit einem klaren Ziel: Bulla de Matronas die Plattform und den Raum zu geben, vor allem La Poderosa, Leiterin von Eco de Tambo aus San Juan de Urabá. Der Abend war zugleich eine Hommage an Etelvina Maldonado, Eustiquia Amaranto „La Justa“ und Petrona Martínez.',
