@@ -18,3 +18,5 @@ Static GitHub Pages site. No build step except the Spanish and German pages.
 - Design rules live in `DESIGN.md`. The design skills are in `.claude/skills/`.
 - Old `/work/` URLs redirect to `/projects/` through small pages written by the build
   (`REDIRECTS` in `tools/build_es.py`). If a page ever moves again, add its old path there.
+- `press-kit/` is a hidden page for organisers and press (bios in EN/ES/DE, photos, logo). It is
+  `noindex`, left out of `sitemap.xml` and must not be linked from any page. It is not generated.
