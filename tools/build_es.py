@@ -117,6 +117,22 @@ PAGES = {
             "event": "Vacile Collective und Palo Santo holten die Bullerengue-Maestras von Bulla de Matronas für ein Live-Konzert im Panke Culture und einen offenen Workshop nach Berlin.",
         },
     },
+    "projects/tonada-berlin-2026/index.html": {
+        "es": {
+            "title": "Tonada en Berlín: concierto de bullerengue en vivo 2026 | Palo Santo",
+            "description": "Palo Santo, Calentura y amigos trajeron a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y talleres. Fotos e historia.",
+            "social": "Tonada, bullerengue de Barranquilla, en vivo en Berlín con Palo Santo y Calentura.",
+            "keywords": "Tonada, Tonada bullerengue, Mathieu Ruz, bullerengue Berlín, Panke Culture, Calentura Berlín, Palo Santo, música afrocolombiana Berlín, Caribe colombiano, Barranquilla",
+            "event": "Palo Santo, Calentura y Somos trajeron a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y talleres.",
+        },
+        "de": {
+            "title": "Tonada in Berlin: Live-Bullerengue-Konzert 2026 | Palo Santo",
+            "description": "Palo Santo, Calentura und Freunde holten Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture Berlin. Fotos und Geschichte.",
+            "social": "Tonada, Bullerengue aus Barranquilla, live in Berlin mit Palo Santo und Calentura.",
+            "keywords": "Tonada, Tonada Bullerengue, Mathieu Ruz, Bullerengue Berlin, Panke Culture, Calentura Berlin, Palo Santo, afrokolumbianische Musik Berlin, kolumbianische Karibik, Barranquilla",
+            "event": "Palo Santo, Calentura und Somos holten Tonada, eine der führenden Bullerengue-Gruppen der kolumbianischen Karibik, für ein Konzert und Workshops ins Panke Culture nach Berlin.",
+        },
+    },
 }
 
 PAIR = re.compile(r"'([\w-]+)'\s*:\s*'((?:\\.|[^'\\])*)'")
