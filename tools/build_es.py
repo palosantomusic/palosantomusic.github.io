@@ -120,10 +120,10 @@ PAGES = {
     "projects/tonada-berlin-2026/index.html": {
         "es": {
             "title": "Tonada en Berlín · Bullerengue 2026 | Palo Santo, banda colombiana en Berlín",
-            "description": "En Berlín, Palo Santo se unió a Calentura y Somos para traer a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture para un concierto y talleres.",
+            "description": "Palo Santo, Calentura y Somos trajeron a Berlín a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, para un concierto y talleres en Panke Culture.",
             "social": "Tonada, bullerengue de Barranquilla, en vivo en Berlín con Palo Santo y Calentura.",
             "keywords": "banda colombiana Berlín, Palo Santo banda colombiana, Tonada, Tonada bullerengue, Mathieu Ruz, bullerengue Berlín, Panke Culture, Calentura Berlín, Palo Santo, música afrocolombiana Berlín, Caribe colombiano, Barranquilla",
-            "event": "En Berlín, Palo Santo, Calentura y Somos trajeron a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, a Panke Culture en Berlín para un concierto y talleres.",
+            "event": "Palo Santo, Calentura y Somos trajeron a Berlín a Tonada, uno de los grandes grupos de bullerengue del Caribe colombiano, para un concierto y talleres en Panke Culture.",
         },
         "de": {
             "title": "Tonada in Berlin · Bullerengue 2026 | Palo Santo, kolumbianische Band in Berlin",
